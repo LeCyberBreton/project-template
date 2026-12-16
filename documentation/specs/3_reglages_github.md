@@ -45,9 +45,11 @@ Les *Actions* sont les tâches automatiques (tests, contrôles, déploiement)
 lancées par GitHub.
 
 - **GH-030** *Actions permissions* : choisir **Allow LeCyberBreton, and
-  select non-LeCyberBreton, actions and reusable workflows**, puis cocher
-  **Allow actions created by GitHub** et **Allow actions by Marketplace
-  verified creators**. Les autres actions sont ajoutées une par une.
+  select non-LeCyberBreton, actions and reusable workflows**, cocher
+  uniquement **Allow actions created by GitHub** et laisser **Allow actions
+  by Marketplace verified creators** décoché. Le champ **Allow specified
+  actions and reusable workflows** reste vide : chaque action tierce y est
+  ajoutée une par une, quand un workflow en a besoin, et listée ici.
 - **GH-031** Cocher **Require actions to be pinned to a full-length commit
   SHA** : chaque action est figée sur une version précise, qui ne peut pas
   être modifiée en douce.
