@@ -10,19 +10,13 @@ ajoutée ici (voir [les règles de rédaction](1_introduction.md)).
 | [1_introduction.md](1_introduction.md) | Règles de création et de maintien des specs | `DOC` |
 | [2_confidentialite.md](2_confidentialite.md) | Critères de confidentialité et données de test | `CONF` |
 | [3_reglages_github.md](3_reglages_github.md) | Réglages du compte et du dépôt GitHub | `GH` |
-
-## Spécifications prévues
-
-Ces sujets seront traités dans des fichiers dédiés, ajoutés au tableau
-ci-dessus lors de leur création :
-
-- sécurité applicative (référentiel OWASP ASVS) ;
-- protection des données personnelles (RGPD) ;
-- commits et signature ;
-- pull requests et revue ;
-- déploiement (Cloudflare Workers, offre gratuite) ;
-- dépendances et chaîne d'approvisionnement logicielle ;
-- usage des agents d'IA.
+| [4_securite.md](4_securite.md) | Sécurité applicative (OWASP ASVS) | `SEC` |
+| [5_donnees_personnelles.md](5_donnees_personnelles.md) | Protection des données personnelles (RGPD) | `RGPD` |
+| [6_commits.md](6_commits.md) | Commits : identité, signature, format | `COM` |
+| [7_pull_requests.md](7_pull_requests.md) | Pull requests et fusion | `PR` |
+| [8_deploiement.md](8_deploiement.md) | Déploiement sur Cloudflare Workers | `DEP` |
+| [9_dependances.md](9_dependances.md) | Dépendances et chaîne d'approvisionnement | `CHA` |
+| [10_agents_ia.md](10_agents_ia.md) | Encadrement des agents d'IA | `IA` |
 
 ## Contrôles automatisés
 
