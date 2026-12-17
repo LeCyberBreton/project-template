@@ -1,0 +1,94 @@
+# Réglages GitHub
+
+Ce fichier décrit les réglages du compte GitHub et de chaque dépôt créé à
+partir de ce modèle. Ces réglages ne sont pas copiés par **Use this
+template** : ils DOIVENT être appliqués à la main sur chaque nouveau dépôt.
+
+## Compte (`Settings` du profil)
+
+- **GH-001** *Emails* : cocher **Keep my email addresses private**. GitHub
+  remplace le vrai courriel par une adresse masquée dans les commits faits
+  depuis le site.
+- **GH-002** *Emails* : cocher **Block command line pushes that expose my
+  email**. GitHub refuse tout envoi contenant le vrai courriel.
+- **GH-003** *SSH and GPG keys* : ajouter une clé SSH de type **Signing
+  key** et cocher **Flag unsigned commits as unverified** (mode vigilant).
+  Les commits non signés sont alors signalés.
+- **GH-004** Une application tierce (agent d'IA, outil de CI) DOIT être
+  installée avec **Only select repositories** : accès au seul dépôt utile
+  (principe du moindre privilège).
+
+## Dépôt : `General`
+
+- **GH-010** **Template repository** coché pour ce modèle uniquement.
+- **GH-011** *Features* : **Wiki** et **Projects** désactivés, la
+  documentation vit dans `documentation/specs`. **Issues** activé.
+- **GH-012** *Pull Requests* : seul **Allow squash merging** est coché.
+  Message par défaut : **Pull request title**.
+- **GH-013** *Pull Requests* : cocher **Automatically delete head
+  branches** (les branches fusionnées sont supprimées).
+
+## Dépôt : `Advanced Security`
+
+- **GH-020** **Private vulnerability reporting** activé (voir
+  [SECURITY.md](../../SECURITY.md)).
+- **GH-021** **Dependabot alerts** et **Dependabot security updates**
+  activés : alertes et correctifs automatiques des dépendances vulnérables.
+- **GH-022** **Secret scanning** et **Push protection** activés : GitHub
+  bloque un envoi contenant un secret reconnu.
+- **GH-023** **Code scanning** (CodeQL) activé dès que du code applicatif
+  existe.
+
+## Dépôt : `Actions > General`
+
+Les *Actions* sont les tâches automatiques (tests, contrôles, déploiement)
+lancées par GitHub.
+
+- **GH-030** *Actions permissions* : choisir **Allow LeCyberBreton, and
+  select non-LeCyberBreton, actions and reusable workflows**, cocher
+  uniquement **Allow actions created by GitHub** et laisser **Allow actions
+  by Marketplace verified creators** décoché. Le champ **Allow specified
+  actions and reusable workflows** reste vide : chaque action tierce y est
+  ajoutée une par une, quand un workflow en a besoin, et listée ici.
+- **GH-031** Cocher **Require actions to be pinned to a full-length commit
+  SHA** : chaque action est figée sur une version précise, qui ne peut pas
+  être modifiée en douce.
+- **GH-032** *Workflow permissions* (plus bas sur la même page) : choisir
+  **Read repository contents and packages permissions**. Chaque workflow
+  demande ensuite explicitement les droits supplémentaires dont il a besoin.
+- **GH-033** Décocher **Allow GitHub Actions to create and approve pull
+  requests**.
+- **GH-034** *Fork pull request workflows* : exiger une approbation pour
+  **All external contributors**.
+
+## Dépôt : `Rules > Rulesets`
+
+Un *ruleset* protège une branche contre les modifications dangereuses.
+
+- **GH-040** Créer un ruleset actif sur la branche par défaut (`main`).
+- **GH-041** Cocher **Restrict deletions** et **Block force pushes**.
+- **GH-042** Cocher **Require a pull request before merging**, méthode de
+  fusion autorisée : **Squash**. Nombre d'approbations : 0 tant que le
+  mainteneur est seul (GitHub interdit d'approuver sa propre PR).
+- **GH-043** Cocher **Require signed commits** et **Require linear
+  history**. Les fusions faites par GitHub sont signées par GitHub.
+- **GH-044** Cocher **Require status checks to pass** dès que la CI existe,
+  en sélectionnant les contrôles de confidentialité et de sécurité.
+- **GH-045** *Bypass list* : vide.
+
+## Dépôt : `Environments` et secrets
+
+- **GH-050** Créer un environnement `production`, limité à la branche
+  `main`.
+- **GH-051** Les secrets de déploiement (jeton d'API et identifiant de
+  compte Cloudflare) DOIVENT être enregistrés comme secrets de cet
+  environnement, jamais dans le code
+  (voir [CONF-012](2_confidentialite.md#secrets-et-identifiants-techniques)).
+- **GH-052** Le jeton d'API Cloudflare DOIT avoir les permissions minimales
+  nécessaires au déploiement.
+
+## Dépôt : autres réglages
+
+- **GH-060** *Pages* désactivé sauf besoin explicite.
+- **GH-061** *Webhooks* et *Deploy keys* : aucun, sauf besoin documenté.
+- **GH-062** *Collaborators* : uniquement le mainteneur.
