@@ -83,10 +83,10 @@ Un *ruleset* protège une branche contre les modifications dangereuses.
 - **GH-050** Créer un environnement `production`, limité à la branche
   `main`.
 - **GH-051** Les secrets de déploiement (jeton d'API et identifiant de
-  compte Cloudflare) DOIVENT être enregistrés comme secrets de cet
+  compte de l'hébergeur) DOIVENT être enregistrés comme secrets de cet
   environnement, jamais dans le code
   (voir [CONF-012](2_confidentialite.md#secrets-et-identifiants-techniques)).
-- **GH-052** Le jeton d'API Cloudflare DOIT avoir les permissions minimales
+- **GH-052** Le jeton d'API de l'hébergeur DOIT avoir les permissions minimales
   nécessaires au déploiement.
 
 ## Dépôt : autres réglages
