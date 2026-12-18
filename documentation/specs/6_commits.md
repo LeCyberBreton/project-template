@@ -1,0 +1,63 @@
+# Commits
+
+Ce fichier décrit comment écrire, signer et vérifier les commits.
+Un **commit** est un enregistrement d'une modification dans l'historique
+Git.
+
+## Identité
+
+- **COM-001** L'identité Git DOIT être configurée ainsi dans chaque clone :
+
+  ```sh
+  git config user.name "LeCyberBreton"
+  git config user.email "<id>+LeCyberBreton@users.noreply.github.com"
+  ```
+
+  L'adresse exacte, avec son numéro `<id>`, est affichée dans
+  *Settings > Emails* sur GitHub.
+- **COM-002** Les règles d'identité et de contenu des commits sont celles
+  de [CONF-001 à CONF-004](2_confidentialite.md#identité-et-historique-git).
+
+## Signature
+
+Signer un commit prouve qu'il vient bien de son auteur. GitHub affiche
+alors le badge **Verified**.
+
+- **COM-010** Les commits créés sur le poste DEVRAIENT être signés avec une
+  clé SSH :
+
+  ```sh
+  git config gpg.format ssh
+  git config user.signingkey ~/.ssh/id_ed25519.pub
+  git config commit.gpgsign true
+  ```
+
+  La clé publique est ensuite ajoutée sur GitHub comme **Signing key**
+  ([GH-003](3_reglages_github.md#compte-settings-du-profil)).
+- **COM-011** La branche `main` NE DOIT contenir que des commits signés.
+  Les fusions *Squash and merge* sont signées par GitHub.
+
+## Format des messages
+
+- **COM-020** Les messages DOIVENT être en anglais et suivre
+  [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) :
+  `type: description courte`.
+- **COM-021** Types autorisés : `feat`, `fix`, `docs`, `chore`, `refactor`,
+  `test`, `ci`, `build`, `perf`, `security`.
+- **COM-022** La première ligne NE DOIT PAS dépasser 72 caractères.
+- **COM-023** Un commit DEVRAIT traiter un seul sujet.
+
+## Date
+
+- **COM-030** Pour les commits faits en ligne de commande, définir le fuseau
+  UTC ([CONF-003](2_confidentialite.md#identité-et-historique-git)) :
+
+  ```sh
+  export TZ=UTC
+  ```
+
+## Contrôles
+
+- Hook `commit-msg` local : format, trailers interdits.
+- Contrôle CI : auteur, adresse masquée et trailers de chaque commit de la
+  pull request.
