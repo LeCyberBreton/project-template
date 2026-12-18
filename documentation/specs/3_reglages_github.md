@@ -107,6 +107,21 @@ liste et à [11_controles.md](11_controles.md#ci).
 - **GH-052** Le jeton d'API de l'hébergeur DOIT avoir les permissions minimales
   nécessaires au déploiement.
 
+## Vérification des réglages
+
+À faire après la création du dépôt, puis à chaque changement de réglage.
+
+- **GH-070** *Settings > Rules > Rulesets* : le ruleset `Main` affiche
+  **Active** ([GH-040](#dépôt--rules--rulesets)).
+- **GH-071** *Settings > Advanced Security* : pour chaque option de GH-020
+  à GH-022, le bouton affiché est **Disable** (l'option est donc activée)
+  et non **Enable**.
+- **GH-072** *Settings > Actions > General* : les choix de GH-030 à GH-034
+  sont enregistrés (un rechargement de la page les affiche toujours).
+- **GH-073** Sur le poste, à chaque nouveau clone : identité Git et
+  signature ([COM-001 et COM-010](6_commits.md)), puis activation des hooks
+  ([CTL-001](11_controles.md#exigences)).
+
 ## Dépôt : autres réglages
 
 - **GH-060** *Pages* désactivé sauf besoin explicite.
