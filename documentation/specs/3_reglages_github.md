@@ -50,6 +50,11 @@ lancées par GitHub.
   by Marketplace verified creators** décoché. Le champ **Allow specified
   actions and reusable workflows** reste vide : chaque action tierce y est
   ajoutée une par une, quand un workflow en a besoin, et listée ici.
+  Liste actuelle, à coller telle quelle dans ce champ :
+
+  ```text
+  ossf/scorecard-action@*
+  ```
 - **GH-031** Cocher **Require actions to be pinned to a full-length commit
   SHA** : chaque action est figée sur une version précise, qui ne peut pas
   être modifiée en douce.
