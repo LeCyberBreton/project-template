@@ -41,11 +41,27 @@ alors le badge **Verified**.
 
   La clé publique est ensuite ajoutée sur GitHub comme **Signing key**
   ([GH-003](3_reglages_github.md#compte-settings-du-profil)).
-- **COM-011** La branche `main` NE DOIT contenir que des commits signés.
-  C'est garanti par la fusion obligatoire en *Squash and merge* : GitHub
-  crée et signe alors le seul commit qui arrive sur `main`
-  ([GH-042 et GH-043](3_reglages_github.md#dépôt--rules--rulesets)). Les
-  commits des branches de travail PEUVENT ne pas être signés.
+- **COM-011** Chaque commit d'une PR DOIT être signé : le ruleset bloque la
+  fusion sinon ([GH-043](3_reglages_github.md#dépôt--rules--rulesets)).
+  Les fusions *Squash and merge* sont signées par GitHub.
+- **COM-012** Les commits qu'un agent ou un outil ne peut pas signer DOIVENT
+  être re-signés par le mainteneur avant la fusion, depuis un poste où sa
+  clé est configurée :
+
+  ```sh
+  git fetch origin
+  git switch <branche-de-la-pr>
+  TZ=UTC git rebase origin/main --exec "git commit --amend --no-edit -S"
+  git push --force-with-lease
+  ```
+
+  `--exec` recrée chaque commit avec la signature du mainteneur, et
+  `--force-with-lease` remplace la branche en ligne sans écraser un ajout
+  inattendu. Vérifier ensuite, dans l'onglet *Commits* de la PR, que chaque
+  commit affiche **Verified** avant le *Squash and merge*.
+- **COM-013** Après une re-signature, l'agent DOIT repartir de la branche en
+  ligne (`git fetch` puis `git reset --hard origin/<branche>`) avant tout
+  nouveau commit.
 
 ## Format des messages
 

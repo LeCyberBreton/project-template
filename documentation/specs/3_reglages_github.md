@@ -72,13 +72,10 @@ Un *ruleset* protège une branche contre les modifications dangereuses.
 - **GH-042** Cocher **Require a pull request before merging**, méthode de
   fusion autorisée : **Squash**. Nombre d'approbations : 0 tant que le
   mainteneur est seul (GitHub interdit d'approuver sa propre PR).
-- **GH-043** Cocher **Require linear history**. Laisser **Require signed
-  commits** décoché : cette règle exige la signature de *chaque* commit de
-  la branche de travail, y compris ceux d'un agent ou d'un contributeur qui
-  ne peut pas signer, alors que seul le commit fusionné arrive sur `main`.
-  Ce commit est créé et signé par GitHub lors du *Squash and merge* :
-  GH-042 suffit donc à garantir que `main` ne contient que des commits
-  signés ([COM-011](6_commits.md#signature)).
+- **GH-043** Cocher **Require signed commits** et **Require linear
+  history**. Chaque commit d'une PR doit alors être signé, y compris ceux
+  préparés par un agent : le mainteneur les re-signe avant la fusion
+  ([COM-012](6_commits.md#signature)).
 - **GH-044** Cocher **Require status checks to pass** pour bloquer la
   fusion tant qu'un contrôle automatique est rouge
   (voir [les contrôles](11_controles.md#ci)).
