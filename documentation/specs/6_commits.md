@@ -24,7 +24,14 @@ Signer un commit prouve qu'il vient bien de son auteur. GitHub affiche
 alors le badge **Verified**.
 
 - **COM-010** Les commits créés sur le poste DEVRAIENT être signés avec une
-  clé SSH :
+  clé SSH. Si aucune clé n'existe, la créer avec le pseudonyme comme
+  commentaire (par défaut, le commentaire contient le nom du poste) :
+
+  ```sh
+  ssh-keygen -t ed25519 -C "LeCyberBreton"
+  ```
+
+  Puis configurer Git :
 
   ```sh
   git config gpg.format ssh

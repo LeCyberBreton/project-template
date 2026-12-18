@@ -11,6 +11,8 @@ Chaque étape renvoie vers la règle qu'elle applique.
 - **NEW-002** Créer le ruleset de `main`, le mettre en **Active**, puis y
   ajouter les contrôles obligatoires après la première PR
   ([GH-040 à GH-045](3_reglages_github.md#dépôt--rules--rulesets)).
+- **NEW-003** Faire la [vérification des réglages](3_reglages_github.md#vérification-des-réglages)
+  (GH-070 à GH-073).
 
 ## 2. Sur le poste
 
