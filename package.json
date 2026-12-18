@@ -1,0 +1,16 @@
+{
+  "name": "project-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project template built on security and privacy best practices",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "hooks:install": "git config core.hooksPath .githooks",
+    "privacy:scan": "node test/privacy/scan.mjs",
+    "test:privacy": "node --test test/privacy/*.test.mjs"
+  }
+}

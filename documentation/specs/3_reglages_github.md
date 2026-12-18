@@ -72,8 +72,10 @@ Un *ruleset* protège une branche contre les modifications dangereuses.
   mainteneur est seul (GitHub interdit d'approuver sa propre PR).
 - **GH-043** Cocher **Require signed commits** et **Require linear
   history**. Les fusions faites par GitHub sont signées par GitHub.
-- **GH-044** Cocher **Require status checks to pass** dès que la CI existe,
-  en sélectionnant les contrôles de confidentialité et de sécurité.
+- **GH-044** Cocher **Require status checks to pass** et ajouter les
+  contrôles `privacy / files`, `privacy / commits`,
+  `privacy / pull request text` et `dependency review`
+  (voir [les contrôles](11_controles.md#ci)).
 - **GH-045** *Bypass list* : vide.
 
 ## Dépôt : `Environments` et secrets

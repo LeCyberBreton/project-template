@@ -58,6 +58,5 @@ alors le badge **Verified**.
 
 ## Contrôles
 
-- Hook `commit-msg` local : format, trailers interdits.
-- Contrôle CI : auteur, adresse masquée et trailers de chaque commit de la
-  pull request.
+Voir [les contrôles](11_controles.md) : hooks locaux `pre-commit` et
+`commit-msg`, puis vérification de chaque commit de la pull request en CI.

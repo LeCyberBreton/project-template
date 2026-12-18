@@ -86,5 +86,5 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
 
 ## Contrôles
 
-Ces exigences seront vérifiées par les contrôles de `test/privacy`, par des
-hooks Git locaux et par la CI, avant chaque fusion.
+Ces exigences sont vérifiées automatiquement : voir
+[les contrôles](11_controles.md).

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Blocks a commit whose identity or staged content breaks the privacy rules.
+set -e
+
+email=$(git config user.email || true)
+name=$(git config user.name || true)
+if [ "$name" != "LeCyberBreton" ] || ! echo "$email" | grep -Eq '^[0-9]+\+LeCyberBreton@users\.noreply\.github\.com$'; then
+  echo "pre-commit: git identity must be LeCyberBreton with the GitHub masked address (COM-001)." >&2
+  exit 1
+fi
+
+node test/privacy/scan.mjs --staged
