@@ -1,0 +1,51 @@
+# Démarrer un nouveau projet
+
+Liste à suivre juste après avoir créé un dépôt avec **Use this template**.
+Chaque étape renvoie vers la règle qu'elle applique.
+
+## 1. Sur GitHub
+
+- **NEW-001** Appliquer [les réglages GitHub](3_reglages_github.md) : ils
+  ne sont pas copiés par le modèle. Décocher **Template repository**
+  (GH-010).
+- **NEW-002** Créer le ruleset de `main`, le mettre en **Active**, puis y
+  ajouter les contrôles obligatoires après la première PR
+  ([GH-040 à GH-045](3_reglages_github.md#dépôt--rules--rulesets)).
+- **NEW-003** Faire la [vérification des réglages](3_reglages_github.md#vérification-des-réglages)
+  (GH-070 à GH-073).
+
+## 2. Sur le poste
+
+- **NEW-010** Cloner le dépôt, puis configurer l'identité Git et la
+  signature ([COM-001 et COM-010](6_commits.md)).
+- **NEW-011** Activer les hooks : `npm run hooks:install`
+  ([CTL-001](11_controles.md#exigences)). Node.js 22 ou plus est
+  nécessaire pour les contrôles, quel que soit le langage du projet.
+
+## 3. Dans le dépôt
+
+- **NEW-020** Réécrire `README.md` : nom, objectif, technologies utilisées.
+- **NEW-021** Choisir la pile technique et activer les
+  [profils](../profils/0_index.md) correspondants. Supprimer les profils
+  inutiles.
+- **NEW-022** Ajouter dans `.github/dependabot.yml` le gestionnaire de
+  paquets du projet, et retirer ceux qui ne servent pas
+  ([CHA-010](9_dependances.md#mises-à-jour)). L'entrée `npm` reste
+  nécessaire pour les contrôles de `test/privacy`.
+- **NEW-023** Compléter `.gitignore` pour la pile choisie.
+- **NEW-025** Remplacer le nom du dépôt dans le lien de
+  `.github/ISSUE_TEMPLATE/config.yml` (signalement des failles).
+- **NEW-024** Ajouter les commandes de build et de test dans la section
+  « Commandes » de [AGENTS.md](../../AGENTS.md).
+
+## 4. Avant les premières données personnelles
+
+- **NEW-030** Créer la spec du projet qui contient le registre des
+  traitements ([RGPD-010](5_donnees_personnelles.md#registre-et-durée-de-conservation)).
+- **NEW-031** Fixer le niveau ASVS visé ([SEC-001](4_securite.md#niveau-visé)).
+
+## 5. Quand du code existe
+
+- **NEW-040** Activer **Code scanning** avec la configuration par défaut
+  de CodeQL : GitHub détecte seul le langage
+  ([GH-023](3_reglages_github.md#dépôt--advanced-security)).

@@ -65,29 +65,64 @@ lancées par GitHub.
 
 Un *ruleset* protège une branche contre les modifications dangereuses.
 
-- **GH-040** Créer un ruleset actif sur la branche par défaut (`main`).
+- **GH-040** Créer un ruleset nommé `Main`, ciblant la branche par défaut
+  (*Target branches* : **Include default branch**). Son *Enforcement
+  status* DOIT être **Active** : en *Disabled*, aucune règle ne s'applique.
 - **GH-041** Cocher **Restrict deletions** et **Block force pushes**.
 - **GH-042** Cocher **Require a pull request before merging**, méthode de
   fusion autorisée : **Squash**. Nombre d'approbations : 0 tant que le
   mainteneur est seul (GitHub interdit d'approuver sa propre PR).
 - **GH-043** Cocher **Require signed commits** et **Require linear
-  history**. Les fusions faites par GitHub sont signées par GitHub.
-- **GH-044** Cocher **Require status checks to pass** et ajouter les
-  contrôles `privacy / files`, `privacy / commits`,
-  `privacy / pull request text` et `dependency review`
+  history**. Chaque commit d'une PR doit alors être signé, y compris ceux
+  préparés par un agent : le mainteneur les re-signe avant la fusion
+  ([COM-012](6_commits.md#signature)).
+- **GH-044** Cocher **Require status checks to pass** pour bloquer la
+  fusion tant qu'un contrôle automatique est rouge
   (voir [les contrôles](11_controles.md#ci)).
 - **GH-045** *Bypass list* : vide.
+
+### Ajouter les contrôles obligatoires (GH-044)
+
+Un contrôle n'apparaît dans la liste qu'après avoir tourné au moins une
+fois : ouvrir d'abord une première PR.
+
+1. *Settings > Rules > Rulesets*, puis cliquer sur le ruleset `Main`.
+2. Dans *Rules*, cocher **Require status checks to pass**.
+3. Cliquer sur **+ Add checks**, rechercher puis sélectionner :
+   `privacy / files`, `privacy / commits`, `privacy / pull request text`
+   et `dependency review`. Source : **GitHub Actions**.
+4. Laisser décochée **Require branches to be up to date before merging** :
+   inutile pour un mainteneur seul.
+5. Cliquer sur **Save changes**.
+
+Tout nouveau contrôle obligatoire ajouté à la CI DOIT être ajouté à cette
+liste et à [11_controles.md](11_controles.md#ci).
 
 ## Dépôt : `Environments` et secrets
 
 - **GH-050** Créer un environnement `production`, limité à la branche
   `main`.
 - **GH-051** Les secrets de déploiement (jeton d'API et identifiant de
-  compte Cloudflare) DOIVENT être enregistrés comme secrets de cet
+  compte de l'hébergeur) DOIVENT être enregistrés comme secrets de cet
   environnement, jamais dans le code
   (voir [CONF-012](2_confidentialite.md#secrets-et-identifiants-techniques)).
-- **GH-052** Le jeton d'API Cloudflare DOIT avoir les permissions minimales
+- **GH-052** Le jeton d'API de l'hébergeur DOIT avoir les permissions minimales
   nécessaires au déploiement.
+
+## Vérification des réglages
+
+À faire après la création du dépôt, puis à chaque changement de réglage.
+
+- **GH-070** *Settings > Rules > Rulesets* : le ruleset `Main` affiche
+  **Active** ([GH-040](#dépôt--rules--rulesets)).
+- **GH-071** *Settings > Advanced Security* : pour chaque option de GH-020
+  à GH-022, le bouton affiché est **Disable** (l'option est donc activée)
+  et non **Enable**.
+- **GH-072** *Settings > Actions > General* : les choix de GH-030 à GH-034
+  sont enregistrés (un rechargement de la page les affiche toujours).
+- **GH-073** Sur le poste, à chaque nouveau clone : identité Git et
+  signature ([COM-001 et COM-010](6_commits.md)), puis activation des hooks
+  ([CTL-001](11_controles.md#exigences)).
 
 ## Dépôt : autres réglages
 

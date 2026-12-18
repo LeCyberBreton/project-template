@@ -20,6 +20,7 @@ n'entre dans la branche principale.
   du commit fusionné.
 - **PR-011** La description DOIT expliquer quoi et pourquoi, et lister les
   exigences des specs concernées.
+  Le modèle `.github/PULL_REQUEST_TEMPLATE.md` est proposé automatiquement.
 - **PR-012** Une PR DEVRAIT rester petite et traiter un seul sujet.
 - **PR-013** La description NE DOIT contenir ni journal brut, ni capture
   d'écran non nettoyée, ni signature d'outil ou d'assistant d'IA.

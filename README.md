@@ -7,8 +7,13 @@ protection des données personnelles.
 ## Utilisation
 
 1. Cliquer sur **Use this template** pour créer un nouveau dépôt.
-2. Lire [la documentation des spécifications](documentation/specs/0_index.md).
-3. Appliquer [les réglages GitHub recommandés](documentation/specs/3_reglages_github.md).
+2. Suivre [la liste de démarrage](documentation/specs/12_nouveau_projet.md).
+3. Consulter [l'index des spécifications](documentation/specs/0_index.md)
+   et activer [les profils techniques](documentation/profils/0_index.md)
+   utiles.
+
+Le modèle n'impose aucun langage ni hébergeur. Seul Node.js est nécessaire,
+pour faire tourner les contrôles de confidentialité.
 
 ## Principes
 

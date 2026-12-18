@@ -25,9 +25,10 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
   mot de passe, clé privée, certificat, URL contenant des identifiants.
 - **CONF-011** Seul un fichier `.env.example` avec des valeurs fictives
   PEUT être versionné. Les fichiers `.env` réels sont ignorés par Git.
-- **CONF-012** L'identifiant de compte Cloudflare NE DOIT apparaître nulle
-  part. Les autres identifiants Cloudflare (zone, KV, D1, R2) DEVRAIENT
-  être injectés par variables d'environnement ou secrets de CI.
+- **CONF-012** L'identifiant de compte d'un hébergeur ou fournisseur cloud
+  (par exemple l'identifiant de compte Cloudflare) NE DOIT apparaître nulle
+  part. Les autres identifiants de ressources (zone, base, stockage)
+  DEVRAIENT être injectés par variables d'environnement ou secrets de CI.
 - **CONF-013** En cas de fuite d'un secret, il DOIT d'abord être révoqué.
   Réécrire l'historique Git ne suffit pas : une copie a pu être faite.
 
@@ -51,9 +52,10 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
   autorisés.
 - **CONF-031** Un seul fichier d'instructions pour agents d'IA :
   [AGENTS.md](../../AGENTS.md). Aucun fichier propre à un outil.
-- **CONF-032** Les adresses `workers.dev` visibles (journaux de
-  déploiement, documentation) NE DOIVENT contenir que le pseudonyme
-  `LeCyberBreton` comme sous-domaine de compte.
+- **CONF-032** Les adresses publiques fournies par un hébergeur (par
+  exemple `*.workers.dev`), visibles dans les journaux de déploiement ou la
+  documentation, NE DOIVENT contenir que le pseudonyme `LeCyberBreton`
+  comme identifiant de compte.
 
 ## Données de test et exemples
 

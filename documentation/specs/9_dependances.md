@@ -9,18 +9,21 @@ l'ensemble.
 
 - **CHA-001** Chaque nouvelle dépendance DOIT être justifiée dans la PR qui
   l'ajoute. Moins il y a de dépendances, moins il y a de risques.
-- **CHA-002** Le fichier de verrouillage (`package-lock.json` ou
-  équivalent) DOIT être versionné : il fige les versions exactes.
+- **CHA-002** Le fichier de verrouillage du gestionnaire de paquets
+  (`package-lock.json`, `poetry.lock`, `go.sum`, `Cargo.lock`...) DOIT être
+  versionné : il fige les versions exactes.
 - **CHA-003** L'installation en CI DOIT utiliser le fichier de
-  verrouillage (`npm ci`).
-- **CHA-004** Les scripts d'installation des paquets DEVRAIENT être
-  désactivés (`ignore-scripts=true` dans `.npmrc`) sauf besoin justifié.
+  verrouillage sans le modifier (par exemple `npm ci`).
+- **CHA-004** Les scripts exécutés à l'installation des paquets DEVRAIENT
+  être désactivés quand le gestionnaire le permet (par exemple
+  `ignore-scripts=true` dans `.npmrc`), sauf besoin justifié.
 - **CHA-005** Seul le registre public officiel PEUT être utilisé.
 
 ## Mises à jour
 
-- **CHA-010** Dependabot DOIT être configuré pour les dépendances et pour
-  les actions GitHub ([GH-021](3_reglages_github.md#dépôt--advanced-security)).
+- **CHA-010** Dependabot DOIT être configuré pour les actions GitHub et
+  pour chaque gestionnaire de paquets utilisé (fichier
+  `.github/dependabot.yml`) ([GH-021](3_reglages_github.md#dépôt--advanced-security)).
 - **CHA-011** La CI DOIT bloquer une PR qui ajoute une dépendance
   vulnérable connue (*dependency review*).
 
