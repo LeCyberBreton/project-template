@@ -28,4 +28,10 @@ Ce fichier reste court : les règles détaillées sont dans les specs.
 
 ## Commandes
 
-À compléter lors de la mise en place du squelette applicatif.
+```sh
+npm run hooks:install  # once per clone
+npm run test:privacy
+npm run privacy:scan
+```
+
+Détails : [les contrôles](documentation/specs/11_controles.md).

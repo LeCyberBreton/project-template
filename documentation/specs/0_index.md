@@ -17,7 +17,9 @@ ajoutée ici (voir [les règles de rédaction](1_introduction.md)).
 | [8_deploiement.md](8_deploiement.md) | Déploiement sur Cloudflare Workers | `DEP` |
 | [9_dependances.md](9_dependances.md) | Dépendances et chaîne d'approvisionnement | `CHA` |
 | [10_agents_ia.md](10_agents_ia.md) | Encadrement des agents d'IA | `IA` |
+| [11_controles.md](11_controles.md) | Contrôles automatisés (hooks, CI, `test/privacy`) | `CTL` |
 
 ## Contrôles automatisés
 
-Les vérifications associées aux exigences se trouveront dans `test/privacy`.
+Les vérifications associées aux exigences sont décrites dans
+[11_controles.md](11_controles.md) et rangées dans `test/privacy`.

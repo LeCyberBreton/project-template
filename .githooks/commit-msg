@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a commit message that breaks the privacy rules.
+set -e
+node test/privacy/check-text.mjs "$1"
