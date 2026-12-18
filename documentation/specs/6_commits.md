@@ -42,7 +42,10 @@ alors le badge **Verified**.
   La clé publique est ensuite ajoutée sur GitHub comme **Signing key**
   ([GH-003](3_reglages_github.md#compte-settings-du-profil)).
 - **COM-011** La branche `main` NE DOIT contenir que des commits signés.
-  Les fusions *Squash and merge* sont signées par GitHub.
+  C'est garanti par la fusion obligatoire en *Squash and merge* : GitHub
+  crée et signe alors le seul commit qui arrive sur `main`
+  ([GH-042 et GH-043](3_reglages_github.md#dépôt--rules--rulesets)). Les
+  commits des branches de travail PEUVENT ne pas être signés.
 
 ## Format des messages
 
