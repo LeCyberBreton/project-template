@@ -47,9 +47,15 @@ lancées par GitHub.
 - **GH-030** *Actions permissions* : choisir **Allow LeCyberBreton, and
   select non-LeCyberBreton, actions and reusable workflows**, cocher
   uniquement **Allow actions created by GitHub** et laisser **Allow actions
-  by Marketplace verified creators** décoché. Le champ **Allow specified
-  actions and reusable workflows** reste vide : chaque action tierce y est
-  ajoutée une par une, quand un workflow en a besoin, et listée ici.
+  by Marketplace verified creators** décoché. Le champ **Allow or block
+  specified actions and reusable workflows** ne contient que les actions
+  tierces dont un workflow a besoin, une par ligne. Toute action ajoutée à
+  ce champ DOIT aussi être ajoutée à la liste ci-dessous. Contenu actuel du
+  champ, à coller tel quel :
+
+  ```text
+  ossf/scorecard-action@*
+  ```
 - **GH-031** Cocher **Require actions to be pinned to a full-length commit
   SHA** : chaque action est figée sur une version précise, qui ne peut pas
   être modifiée en douce.

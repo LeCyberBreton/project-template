@@ -50,7 +50,9 @@ l'ensemble.
 ## Évaluation
 
 - **CHA-030** Le dépôt DEVRAIT être évalué par OpenSSF Scorecard, un outil
-  qui note les bonnes pratiques de sécurité d'un projet open source.
+  qui note les bonnes pratiques de sécurité d'un projet open source. Le
+  workflow `scorecard.yml` le lance chaque semaine ; les résultats sont
+  dans l'onglet *Security > Code scanning*.
 - **CHA-031** Les versions publiées DEVRAIENT viser le niveau 2 de SLSA
   (*Supply-chain Levels for Software Artifacts*) : build automatisé et
   attestation de provenance.
