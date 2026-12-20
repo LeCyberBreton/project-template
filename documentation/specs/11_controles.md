@@ -15,7 +15,9 @@ GitHub Actions, avant chaque fusion.
 | `test/privacy/check-text.mjs` | Vérifie un message de commit, ou le titre et la description d'une PR |
 | `test/privacy/privacy.test.mjs` | Teste les règles elles-mêmes avec de faux exemples |
 
-Les contrôles n'utilisent que Node.js, sans dépendance externe.
+Les contrôles n'utilisent que Node.js (version 22 ou plus), sans
+dépendance externe. Node.js sert uniquement d'outil de vérification : le
+projet lui-même peut être écrit dans n'importe quel langage.
 
 ## Correspondance avec les exigences
 
@@ -25,14 +27,14 @@ Les contrôles n'utilisent que Node.js, sans dépendance externe.
 | CONF-002 | Nom d'outil ou d'éditeur d'IA, trailer de co-auteur, mention « generated » |
 | CONF-003 | Date de commit hors UTC (avertissement seulement) |
 | CONF-010 | Bloc de clé privée, jeton au format connu, fichier de clé |
-| CONF-011 | Fichier `.env` ou `.dev.vars` réel |
+| CONF-011 | Fichier `.env` réel (et `.dev.vars` du profil Cloudflare) |
 | CONF-012 | Identifiant hexadécimal de 32 caractères, `account_id` dans Wrangler |
 | CONF-020 | Chemin absolu `/home/…`, `/Users/…`, `C:\Users\…` |
 | CONF-021 | Adresse IPv4 hors plages de documentation |
 | CONF-022 | `.DS_Store`, `Thumbs.db`, fichiers `*.local.*` |
 | CONF-023 | Métadonnées EXIF dans les images JPEG et PNG |
 | CONF-031 | Fichier dont le nom contient un nom d'outil d'IA |
-| CONF-032 | Adresse `workers.dev` sans le pseudonyme |
+| CONF-032 | Adresse `*.workers.dev` sans le pseudonyme |
 | CONF-041 | Courriel hors domaines réservés et adresse masquée |
 | CONF-043 | Numéro de téléphone au format réel |
 

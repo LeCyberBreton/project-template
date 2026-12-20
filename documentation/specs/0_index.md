@@ -14,10 +14,16 @@ ajoutée ici (voir [les règles de rédaction](1_introduction.md)).
 | [5_donnees_personnelles.md](5_donnees_personnelles.md) | Protection des données personnelles (RGPD) | `RGPD` |
 | [6_commits.md](6_commits.md) | Commits : identité, signature, format | `COM` |
 | [7_pull_requests.md](7_pull_requests.md) | Pull requests et fusion | `PR` |
-| [8_deploiement.md](8_deploiement.md) | Déploiement sur Cloudflare Workers | `DEP` |
+| [8_deploiement.md](8_deploiement.md) | Déploiement, quel que soit l'hébergeur | `DEP` |
 | [9_dependances.md](9_dependances.md) | Dépendances et chaîne d'approvisionnement | `CHA` |
 | [10_agents_ia.md](10_agents_ia.md) | Encadrement des agents d'IA | `IA` |
 | [11_controles.md](11_controles.md) | Contrôles automatisés (hooks, CI, `test/privacy`) | `CTL` |
+| [12_nouveau_projet.md](12_nouveau_projet.md) | Liste à suivre pour démarrer un projet | `NEW` |
+
+## Profils techniques
+
+Les règles propres à une technologie (langage, hébergeur) sont dans
+[les profils](../profils/0_index.md), à activer selon le projet.
 
 ## Contrôles automatisés
 

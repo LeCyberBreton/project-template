@@ -29,8 +29,10 @@ référentiel qui liste ce qu'une application doit vérifier pour être sûre.
   en clair.
 - **SEC-021** Les cookies de session DOIVENT porter les attributs `Secure`,
   `HttpOnly` et `SameSite=Lax` ou `Strict`.
-- **SEC-022** Les jetons DOIVENT être générés par un générateur
-  cryptographique (`crypto.getRandomValues`), jamais par `Math.random`.
+- **SEC-022** Les jetons DOIVENT être générés par le générateur
+  cryptographique du langage (par exemple `crypto.getRandomValues` en
+  JavaScript, le module `secrets` en Python), jamais par un générateur
+  aléatoire ordinaire.
 
 ## En-têtes HTTP
 
@@ -52,7 +54,7 @@ référentiel qui liste ce qu'une application doit vérifier pour être sûre.
 ## Secrets
 
 - **SEC-050** Les secrets DOIVENT être fournis par l'environnement
-  d'exécution (secrets Cloudflare, secrets GitHub), jamais par le code
+  d'exécution (secrets de l'hébergeur, secrets GitHub), jamais par le code
   (voir [CONF-010](2_confidentialite.md#secrets-et-identifiants-techniques)).
 
 ## Contrôles

@@ -19,6 +19,8 @@ l'ensemble des fichiers, règles et contrôles qui guident un agent.
 - **IA-011** Un agent NE DOIT PAS avoir accès aux secrets de production.
 - **IA-012** Un agent NE DOIT PAS fusionner ses propres PR : la fusion
   reste une décision humaine.
+- **IA-013** Les commits d'un agent sont re-signés par le mainteneur avant
+  la fusion ([COM-012 et COM-013](6_commits.md#signature)).
 
 ## Production de contenu
 
