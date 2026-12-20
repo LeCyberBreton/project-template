@@ -35,4 +35,5 @@ npm run check          # all checks: must pass before a task is done
 
 Une tâche est terminée quand ces contrôles passent
 ([IA-023](documentation/specs/10_agents_ia.md#production-de-contenu)).
-Détails : [les contrôles](documentation/specs/11_controles.md).
+Détails : [les contrôles](documentation/specs/11_controles.md). En cas
+d'erreur : [le dépannage](documentation/specs/15_depannage.md).
