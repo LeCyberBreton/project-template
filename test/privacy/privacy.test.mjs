@@ -35,6 +35,7 @@ const GOOD = [
   'Commit 3d3c42e5aac5ba805825da76410c181273ba90b1',
   'Paths: /home/… or ./src/index.ts',
   'Tokens: example-token-not-real',
+  'go install example.com/tool/cmd/tool' + at + 'v1.7.12',
 ];
 
 for (const [rule, samples] of Object.entries(BAD)) {

@@ -17,6 +17,7 @@ commit, et dans GitHub Actions, avant chaque fusion.
 | `test/docs/docs.mjs` | Règles de la documentation : liens, ancres, identifiants, index |
 | `test/docs/check-docs.mjs` | Applique ces règles à tous les fichiers suivis |
 | `test/docs/docs.test.mjs` | Teste les règles de la documentation avec de faux fichiers |
+| `.github/workflows/workflows.yml` | Lance `actionlint` et `zizmor` sur les workflows (CI seulement) |
 
 Les contrôles n'utilisent que Node.js (version 22 ou plus), sans
 dépendance externe. Node.js sert uniquement d'outil de vérification : le
@@ -76,6 +77,10 @@ pas lui-même les mots qu'il interdit.
   le message s'adresse autant à un humain qu'à un agent.
 - **CTL-007** `npm run check` DOIT lancer l'ensemble des contrôles locaux.
   Tout nouveau contrôle y est ajouté.
+- **CTL-008** Les contrôles écrits dans un autre langage que Node.js
+  (`actionlint` en Go, `zizmor` en Rust) ne tournent qu'en CI, pour ne pas
+  imposer leur installation. Leurs versions sont écrites dans le workflow et
+  mises à jour à la main, car Dependabot ne les suit pas.
 
 ## CI
 
@@ -85,6 +90,7 @@ pas lui-même les mots qu'il interdit.
 | `privacy / commits` | PR | Chaque commit de la PR |
 | `privacy / pull request text` | PR ouverte ou modifiée | Titre et description de la PR ([PR-013](7_pull_requests.md#contenu-dune-pr)) |
 | `docs / check` | PR et `main` | Tests des règles et analyse de la documentation |
+| `workflows / lint` | PR et `main`, si `.github/workflows` change | Syntaxe (`actionlint`) et sécurité (`zizmor`) des workflows ([CHA-023](9_dependances.md#actions-github)) |
 | `dependency review` | PR | Dépendances vulnérables ajoutées ([CHA-011](9_dependances.md#mises-à-jour)) |
 
 Le contrôle de la description se relance dès qu'elle est modifiée : il
@@ -98,6 +104,14 @@ npm run test:privacy   # teste les règles de confidentialité
 npm run privacy:scan   # analyse tous les fichiers suivis
 npm run test:docs      # teste les règles de la documentation
 npm run docs:check     # vérifie liens, ancres et identifiants
+```
+
+Pour lancer les contrôles de workflows sur le poste (versions du workflow
+`workflows.yml`) :
+
+```sh
+uvx zizmor@<version> --persona pedantic .github/workflows
+actionlint   # binaire à télécharger depuis les versions du projet
 ```
 
 ## Limites

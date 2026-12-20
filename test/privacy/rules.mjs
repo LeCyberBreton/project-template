@@ -32,6 +32,8 @@ const EMAIL_RE = /[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)/g;
 
 function isAllowedEmail(address, domain) {
   if (ALLOWED_EMAIL_DOMAINS_RE.test(domain)) return true;
+  // A real domain never ends with a number: "tool@v1.7.12" is a pinned version.
+  if (/\.\d+$/.test(domain)) return true;
   // The maintainer's masked address, also written "<id>+LeCyberBreton@..." in docs.
   if (/^(\d+)?\+LeCyberBreton@users\.noreply\.github\.com$/.test(address)) return true;
   return address === GITHUB_COMMITTER.email;
