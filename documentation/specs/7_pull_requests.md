@@ -17,7 +17,7 @@ n'entre dans la branche principale.
 
 - **PR-010** Le titre DOIT suivre le format des commits
   ([COM-020](6_commits.md#format-des-messages)), car il devient le message
-  du commit fusionné.
+  du commit fusionné. Le contrôle `privacy / pull request text` le vérifie.
 - **PR-011** La description DOIT expliquer quoi et pourquoi, et lister les
   exigences des specs concernées.
   Le modèle `.github/PULL_REQUEST_TEMPLATE.md` est proposé automatiquement.

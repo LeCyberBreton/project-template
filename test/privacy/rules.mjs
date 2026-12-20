@@ -190,10 +190,32 @@ export function hasImageMetadata(path, buffer) {
   return false;
 }
 
+// Commit message format (COM-020 to COM-022), also applied to pull request titles (PR-010).
+export const COMMIT_TYPES = ['feat', 'fix', 'docs', 'chore', 'refactor', 'test', 'ci', 'build', 'perf', 'security'];
+const SUBJECT_RE = /^([a-z]+)(\([^()\s]+\))?(!)?: (\S.*)$/;
+export const MAX_SUBJECT_LENGTH = 72;
+
+// options.allowFixup: git's own "fixup!" messages, for the local hook only.
+// options.allowGenerated: messages git writes itself ("Merge ...", "Revert ...").
+// options.maxLength: Infinity for the Dependabot robot (COM-024).
+export function checkSubject(subject, { allowFixup = false, allowGenerated = false, maxLength = MAX_SUBJECT_LENGTH } = {}) {
+  if (allowGenerated && /^(Merge |Revert ")/.test(subject)) return [];
+  if (allowFixup && /^(fixup|squash|amend)! /.test(subject)) return [];
+  const findings = [];
+  const m = subject.match(SUBJECT_RE);
+  if (!m) findings.push({ rule: 'COM-020/format', match: subject });
+  else if (!COMMIT_TYPES.includes(m[1])) findings.push({ rule: 'COM-021/type', match: `"${m[1]}" is not an allowed type` });
+  if (subject.length > maxLength) findings.push({ rule: 'COM-022/length', match: `${subject.length} characters (max ${maxLength})` });
+  return findings;
+}
+
 // Fixes for the checks that are not content or path rules.
 const OTHER_FIXES = {
   'CONF-001': 'Set the identity (COM-001), then rewrite the commits: git rebase origin/main --exec "git commit --amend --no-edit --reset-author -S"',
   'CONF-003': 'Run export TZ=UTC before committing (COM-030); rebase with TZ=UTC to fix existing commits.',
+  'COM-020/format': 'Write the first line as "type: short description", for example "fix: handle an empty form" (optional scope: "fix(api): ...").',
+  'COM-021/type': `Use one of the allowed types: ${COMMIT_TYPES.join(', ')}.`,
+  'COM-022/length': 'Shorten the first line to 72 characters; put the details in the body. Reword with git commit --amend (last commit), git rebase -i, or by editing the pull request title.',
   'CONF-023/image-metadata': 'Strip the metadata from the image (for example exiftool -all= <file>) and commit it again.',
 };
 

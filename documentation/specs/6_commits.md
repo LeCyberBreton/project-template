@@ -85,11 +85,17 @@ alors le badge **Verified**.
 
 - **COM-020** Les messages DOIVENT être en anglais et suivre
   [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) :
-  `type: description courte`.
+  `type: description courte`, avec une portée facultative
+  (`fix(api): ...`). Le contrôle vérifie le format, pas la langue.
 - **COM-021** Types autorisés : `feat`, `fix`, `docs`, `chore`, `refactor`,
   `test`, `ci`, `build`, `perf`, `security`.
 - **COM-022** La première ligne NE DOIT PAS dépasser 72 caractères.
 - **COM-023** Un commit DEVRAIT traiter un seul sujet.
+- **COM-024** Les commits et la PR de `dependabot[bot]` sont dispensés de
+  la limite de COM-022 : leurs titres sont générés et dépassent souvent 72
+  caractères. Le format et les types (COM-020, COM-021) s'appliquent.
+  Les messages écrits par Git lui-même (`Merge ...`, `Revert "..."`) et,
+  sur le poste seulement, les `fixup!` sont acceptés.
 
 ## Date
 
@@ -103,4 +109,5 @@ alors le badge **Verified**.
 ## Contrôles
 
 Voir [les contrôles](11_controles.md) : hooks locaux `pre-commit` et
-`commit-msg`, puis vérification de chaque commit de la pull request en CI.
+`commit-msg`, puis vérification de chaque commit et du titre de la pull
+request en CI ([PR-010](7_pull_requests.md#contenu-dune-pr)).

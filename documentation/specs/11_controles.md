@@ -11,8 +11,8 @@ commit, et dans GitHub Actions, avant chaque fusion.
 | --- | --- |
 | `test/privacy/rules.mjs` | Règles partagées : motifs interdits et valeurs autorisées |
 | `test/privacy/scan.mjs` | Analyse le contenu et le nom des fichiers suivis par Git |
-| `test/privacy/check-commits.mjs` | Vérifie l'auteur, le committer, la date et le message des commits |
-| `test/privacy/check-text.mjs` | Vérifie un message de commit, ou le titre et la description d'une PR |
+| `test/privacy/check-commits.mjs` | Vérifie l'auteur, le committer, la date, le format et le contenu des messages |
+| `test/privacy/check-text.mjs` | Vérifie le format et le contenu d'un message de commit, ou du titre et de la description d'une PR |
 | `test/privacy/privacy.test.mjs` | Teste les règles elles-mêmes avec de faux exemples |
 | `test/docs/docs.mjs` | Règles de la documentation : liens, ancres, identifiants, index |
 | `test/docs/check-docs.mjs` | Applique ces règles à tous les fichiers suivis |
@@ -41,6 +41,7 @@ projet lui-même peut être écrit dans n'importe quel langage.
 | CONF-032 | Adresse `*.workers.dev` sans le pseudonyme |
 | CONF-041 | Courriel hors domaines réservés et adresse masquée |
 | CONF-043 | Numéro de téléphone au format réel |
+| [COM-020](6_commits.md#format-des-messages) à COM-022 | Première ligne d'un message de commit ou d'un titre de PR : format `type: description`, type autorisé, 72 caractères au plus |
 | [DOC-001](1_introduction.md#exigences), DOC-002 | Identifiant d'exigence cité mais jamais défini, ou défini deux fois |
 | DOC-004 | Spec ou profil de plus de 200 lignes |
 | DOC-007 | Lien relatif vers un fichier ou une ancre qui n'existe pas |
@@ -63,7 +64,7 @@ pas lui-même les mots qu'il interdit.
 
   Un *hook* est un script que Git lance automatiquement : `pre-commit`
   vérifie l'identité Git, la configuration de la signature et les fichiers
-  ajoutés, `commit-msg` vérifie le message.
+  ajoutés, `commit-msg` vérifie le format et le contenu du message.
 - **CTL-002** Les contrôles CI ci-dessous DOIVENT être obligatoires avant
   fusion ([GH-044](3_reglages_github.md#dépôt--rules--rulesets)).
 - **CTL-003** Toute nouvelle règle DOIT être ajoutée à `rules.mjs` avec au
@@ -122,6 +123,7 @@ actionlint   # binaire à télécharger depuis les versions du projet
 ## Limites
 
 Ces contrôles ne détectent pas tout : un vrai prénom, un vrai magasin ou
-une adresse postale ne sont pas reconnaissables par un motif. La relecture
+une adresse postale ne sont pas reconnaissables par un motif. La langue des
+messages de commit (COM-020) n'est pas vérifiée non plus. La relecture
 de chaque PR reste nécessaire, ainsi que le *secret scanning* de GitHub
 ([GH-022](3_reglages_github.md#dépôt--advanced-security)).
