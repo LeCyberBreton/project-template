@@ -23,12 +23,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Tool versions are pinned here: update them by hand (Dependabot cannot).
+      # Tool versions live in .github/tools (go.mod and Dockerfile): Dependabot updates them.
       - name: Check syntax with actionlint
         run: |
-          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
-          "$(go env GOPATH)/bin/actionlint"
+          go -C .github/tools build -o "$RUNNER_TEMP/actionlint" github.com/rhysd/actionlint/cmd/actionlint
+          "$RUNNER_TEMP/actionlint"
       - name: Check security with zizmor
         env:
           GH_TOKEN: ${{ github.token }}
-        run: pipx run --spec zizmor==1.33.1 zizmor --persona pedantic --no-progress .github/workflows
+        run: |
+          docker build --quiet --tag zizmor .github/tools
+          docker run --rm --env GH_TOKEN --volume "$PWD:/repo:ro" --workdir /repo zizmor --persona pedantic --no-progress .github/workflows
