@@ -75,8 +75,11 @@ alors le badge **Verified**.
   git log --show-signature -1
   ```
 
-  Une signature valide affiche `Good "git" signature`. Ce fichier reste sur
-  le poste : il n'est jamais versionné.
+  Ces commandes se lancent dans un shell POSIX (Git Bash sous Windows) :
+  Windows PowerShell 5.1 écrit avec `>>` un fichier UTF-16 que Git refuse
+  (`allowed_signers:1: invalid line`). Une signature valide affiche
+  `Good "git" signature for <adresse>`. Ce fichier reste sur le poste : il
+  n'est jamais versionné.
 
 ## Format des messages
 
