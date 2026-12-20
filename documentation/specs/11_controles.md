@@ -18,6 +18,7 @@ commit, et dans GitHub Actions, avant chaque fusion.
 | `test/docs/check-docs.mjs` | Applique ces règles à tous les fichiers suivis |
 | `test/docs/docs.test.mjs` | Teste les règles de la documentation avec de faux fichiers |
 | `.github/workflows/workflows.yml` | Lance `actionlint` et `zizmor` sur les workflows (CI seulement) |
+| `.github/tools/` | Versions épinglées de ces deux outils (`go.mod`, `go.sum`, `Dockerfile`) |
 
 Les contrôles n'utilisent que Node.js (version 22 ou plus), sans
 dépendance externe. Node.js sert uniquement d'outil de vérification : le
@@ -81,8 +82,10 @@ pas lui-même les mots qu'il interdit.
   Tout nouveau contrôle y est ajouté.
 - **CTL-008** Les contrôles écrits dans un autre langage que Node.js
   (`actionlint` en Go, `zizmor` en Rust) ne tournent qu'en CI, pour ne pas
-  imposer leur installation. Leurs versions sont écrites dans le workflow et
-  mises à jour à la main, car Dependabot ne les suit pas.
+  imposer leur installation. Leurs versions sont épinglées dans
+  `.github/tools` : `go.mod` et `go.sum` pour `actionlint`, un
+  `Dockerfile` avec l'empreinte de l'image pour `zizmor`. Dependabot les
+  met à jour par PR ([CHA-010](9_dependances.md#mises-à-jour)).
 - **CTL-009** Un workflow dont le contrôle est obligatoire
   (CTL-002) NE DOIT PAS avoir de filtre
   `paths` ni `branches-ignore` sur `pull_request` : un contrôle qui ne
@@ -112,12 +115,13 @@ npm run test:docs      # teste les règles de la documentation
 npm run docs:check     # vérifie liens, ancres et identifiants
 ```
 
-Pour lancer les contrôles de workflows sur le poste (versions du workflow
-`workflows.yml`) :
+Pour lancer les contrôles de workflows sur le poste, avec les versions de
+`.github/tools` :
 
 ```sh
-uvx zizmor@<version> --persona pedantic .github/workflows
-actionlint   # binaire à télécharger depuis les versions du projet
+uvx zizmor@<version du Dockerfile> --persona pedantic .github/workflows
+go -C .github/tools build -o <dossier>/actionlint github.com/rhysd/actionlint/cmd/actionlint
+<dossier>/actionlint   # à lancer depuis la racine du dépôt
 ```
 
 ## Limites

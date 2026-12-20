@@ -46,7 +46,9 @@ Chaque étape renvoie vers la règle qu'elle applique.
 - **NEW-022** Ajouter dans `.github/dependabot.yml` le gestionnaire de
   paquets du projet, et retirer ceux qui ne servent pas
   ([CHA-010](9_dependances.md#mises-à-jour)). L'entrée `npm` reste
-  nécessaire pour les contrôles de `test/privacy`.
+  nécessaire pour les contrôles de `test/privacy`, et les entrées `gomod`
+  et `docker` du dossier `.github/tools` pour les contrôles de workflows
+  ([CTL-008](11_controles.md#exigences)).
 - **NEW-023** Compléter `.gitignore` pour la pile choisie.
 - **NEW-025** Remplacer le nom du dépôt dans le lien de
   `.github/ISSUE_TEMPLATE/config.yml` (signalement des failles).
