@@ -3,7 +3,7 @@
 // Usage: node test/privacy/scan.mjs [--staged]
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { EXCLUDED_PATHS, hasImageMetadata, scanPath, scanText } from './rules.mjs';
+import { EXCLUDED_PATHS, hasImageMetadata, report, scanPath, scanText } from './rules.mjs';
 
 const staged = process.argv.includes('--staged');
 
@@ -37,9 +37,8 @@ for (const path of files) {
   });
 }
 
-for (const f of findings) console.error(`${f.path}  [${f.rule}]  ${f.match}`);
 if (findings.length > 0) {
-  console.error(`\n${findings.length} privacy finding(s). See documentation/specs/2_confidentialite.md`);
+  report(findings, 'documentation/specs/2_confidentialite.md');
   process.exit(1);
 }
 console.log(`Privacy scan passed (${files.length} file(s)).`);

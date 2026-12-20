@@ -30,8 +30,9 @@ Ce fichier reste court : les règles détaillées sont dans les specs.
 
 ```sh
 npm run hooks:install  # once per clone
-npm run test:privacy
-npm run privacy:scan
+npm run check          # all checks: must pass before a task is done
 ```
 
+Une tâche est terminée quand ces contrôles passent
+([IA-023](documentation/specs/10_agents_ia.md#production-de-contenu)).
 Détails : [les contrôles](documentation/specs/11_controles.md).

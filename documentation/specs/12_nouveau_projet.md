@@ -21,6 +21,7 @@ Chaque étape renvoie vers la règle qu'elle applique.
 - **NEW-011** Activer les hooks : `npm run hooks:install`
   ([CTL-001](11_controles.md#exigences)). Node.js 22 ou plus est
   nécessaire pour les contrôles, quel que soit le langage du projet.
+  Vérifier ensuite que `npm run check` passe.
 
 ## 3. Dans le dépôt
 

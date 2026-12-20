@@ -9,8 +9,11 @@
     "node": ">=22"
   },
   "scripts": {
+    "check": "npm run -s test:privacy && npm run -s test:docs && npm run -s privacy:scan && npm run -s docs:check",
+    "docs:check": "node test/docs/check-docs.mjs",
     "hooks:install": "git config core.hooksPath .githooks",
     "privacy:scan": "node test/privacy/scan.mjs",
+    "test:docs": "node --test test/docs/*.test.mjs",
     "test:privacy": "node --test test/privacy/*.test.mjs"
   }
 }

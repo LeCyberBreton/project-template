@@ -40,7 +40,11 @@ alors le badge **Verified**.
   ```
 
   La clé publique est ensuite ajoutée sur GitHub comme **Signing key**
-  ([GH-003](3_reglages_github.md#compte-settings-du-profil)).
+  ([GH-003](3_reglages_github.md#compte-settings-du-profil)). Le hook
+  `pre-commit` avertit si l'une de ces trois valeurs manque. Sans
+  `gpg.format ssh`, Git essaie de signer avec GPG et échoue
+  (`error: gpg failed to sign the data`), y compris pendant une
+  re-signature (COM-012).
 - **COM-011** Chaque commit d'une PR DOIT être signé : le ruleset bloque la
   fusion sinon ([GH-043](3_reglages_github.md#dépôt--rules--rulesets)).
   Les fusions *Squash and merge* sont signées par GitHub.
@@ -62,6 +66,20 @@ alors le badge **Verified**.
 - **COM-013** Après une re-signature, l'agent DOIT repartir de la branche en
   ligne (`git fetch` puis `git reset --hard origin/<branche>`) avant tout
   nouveau commit.
+- **COM-014** Pour vérifier les signatures sur le poste avant de pousser,
+  le mainteneur DEVRAIT déclarer sa clé comme signataire autorisé :
+
+  ```sh
+  echo "$(git config user.email) $(cat ~/.ssh/id_ed25519.pub)" >> ~/.ssh/allowed_signers
+  git config gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
+  git log --show-signature -1
+  ```
+
+  Ces commandes se lancent dans un shell POSIX (Git Bash sous Windows) :
+  Windows PowerShell 5.1 écrit avec `>>` un fichier UTF-16 que Git refuse
+  (`allowed_signers:1: invalid line`). Une signature valide affiche
+  `Good "git" signature for <adresse>`. Ce fichier reste sur le poste : il
+  n'est jamais versionné.
 
 ## Format des messages
 

@@ -1,0 +1,26 @@
+# Documentation checks required before any merge (documentation/specs/11_controles.md).
+name: docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: docs / check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Test the documentation rules
+        run: npm run -s test:docs
+      - name: Check links, anchors and requirement ids
+        run: npm run -s docs:check
