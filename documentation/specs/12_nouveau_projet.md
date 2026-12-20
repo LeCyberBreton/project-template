@@ -11,6 +11,17 @@ Chaque étape renvoie vers la règle qu'elle applique.
 - **NEW-002** Créer le ruleset de `main`, le mettre en **Active**, puis y
   ajouter les contrôles obligatoires après la première PR
   ([GH-040 à GH-045](3_reglages_github.md#dépôt--rules--rulesets)).
+- **NEW-004** Activer [GH-020 à GH-022](3_reglages_github.md#dépôt--advanced-security)
+  *avant* la première PR. En particulier **Dependabot alerts** (GH-021) :
+  il active le graphe de dépendances, sans lequel le contrôle
+  `dependency review` échoue (`Forbidden`) sur la première PR.
+- **NEW-005** Choisir la visibilité du dépôt en connaissance de cause : un
+  dépôt privé consomme des minutes GitHub Actions. Si le compte n'en a plus
+  (ou si un paiement a échoué), les jobs ne démarrent pas et tous les
+  contrôles restent rouges, même si le dépôt est correct.
+- **NEW-006** S'attendre à ce que les workflows et Dependabot démarrent
+  dès le premier envoi : des PR de mise à jour peuvent arriver tout de
+  suite. Ce n'est pas une erreur.
 - **NEW-003** Faire la [vérification des réglages](3_reglages_github.md#vérification-des-réglages)
   (GH-070 à GH-073).
 
@@ -26,6 +37,9 @@ Chaque étape renvoie vers la règle qu'elle applique.
 ## 3. Dans le dépôt
 
 - **NEW-020** Réécrire `README.md` : nom, objectif, technologies utilisées.
+  Renseigner aussi dans `package.json` le nom et la description, et choisir
+  la licence du projet : le modèle est sous AGPL-3.0-only, dans `LICENSE` et
+  dans le champ `license` de `package.json`, qui doivent rester d'accord.
 - **NEW-021** Choisir la pile technique et activer les
   [profils](../profils/0_index.md) correspondants. Supprimer les profils
   inutiles.
@@ -36,6 +50,10 @@ Chaque étape renvoie vers la règle qu'elle applique.
 - **NEW-023** Compléter `.gitignore` pour la pile choisie.
 - **NEW-025** Remplacer le nom du dépôt dans le lien de
   `.github/ISSUE_TEMPLATE/config.yml` (signalement des failles).
+- **NEW-026** Décider du workflow `.github/workflows/scorecard.yml`
+  ([CHA-030](9_dependances.md#évaluation)) : le garder, ou le supprimer. Gardé,
+  il publie les résultats du projet, et l'action `ossf/scorecard-action@*`
+  DOIT figurer dans la liste de [GH-030](3_reglages_github.md#dépôt--actions--general).
 - **NEW-024** Ajouter les commandes de build et de test dans la section
   « Commandes » de [AGENTS.md](../../AGENTS.md).
 
