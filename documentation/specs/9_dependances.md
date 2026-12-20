@@ -39,6 +39,13 @@ l'ensemble.
 - **CHA-021** Chaque workflow DOIT déclarer `permissions:` au plus juste.
 - **CHA-022** Chaque action tierce autorisée DOIT être listée dans
   [GH-030](3_reglages_github.md#dépôt--actions--general).
+- **CHA-023** Les workflows DOIVENT passer `actionlint` (syntaxe et
+  expressions) et `zizmor` en profil `pedantic` (sécurité : injection par
+  modèle, actions non épinglées, permissions trop larges), sans erreur ni
+  avertissement ([CTL-008](11_controles.md#exigences)).
+- **CHA-024** Chaque workflow DEVRAIT déclarer `concurrency` pour annuler
+  les exécutions devenues inutiles d'une même PR, sans jamais annuler une
+  exécution sur `main`.
 
 ## Évaluation
 
