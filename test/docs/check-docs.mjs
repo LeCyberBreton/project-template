@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { EXCLUDED_PATHS, report } from '../privacy/rules.mjs';
-import { PROFILES_DIR, SPECS_DIR, checkLinks, checkRequirements, checkStructure, fixFor } from './docs.mjs';
+import { PROFILES_DIR, SPECS_DIR, checkLinks, checkRequirements, checkStructure, checkWorkflows, fixFor } from './docs.mjs';
 
 const paths = execFileSync('git', ['ls-files', '-z'], { maxBuffer: 64 * 1024 * 1024 })
   .toString('utf8')
@@ -31,6 +31,7 @@ const findings = [
   ...checkLinks(files),
   ...checkRequirements(specFiles, textFiles),
   ...checkStructure(files),
+  ...checkWorkflows(files),
 ];
 
 if (findings.length > 0) {

@@ -1,12 +1,11 @@
 # Lints the workflows themselves: syntax (actionlint) and security (zizmor), see CHA-023.
 name: workflows
 
+# No "paths" filter: a required check that does not run leaves the PR blocked.
 on:
   pull_request:
-    paths: ['.github/workflows/**']
   push:
     branches: [main]
-    paths: ['.github/workflows/**']
 
 permissions:
   contents: read
