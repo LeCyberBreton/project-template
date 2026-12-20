@@ -2,7 +2,7 @@
 // and accept a correct one. Samples use the fictional prefix "TST".
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { anchorsOf, checkLinks, checkRequirements, checkStructure, fixFor } from './docs.mjs';
+import { anchorsOf, checkLinks, checkRequirements, checkStructure, checkWorkflows, fixFor } from './docs.mjs';
 
 const S = 'documentation/specs';
 const rulesOf = (findings) => findings.map((f) => f.rule);
@@ -57,8 +57,15 @@ test('structure: index, file name and length are checked', () => {
   assert.deepEqual(rules.sort(), ['DOC-004/length', 'DOC-008/file-name', 'DOC-009/index', 'DOC-009/index']);
 });
 
+test('workflows: a filter on pull_request is caught, a filter on push is not', () => {
+  const bad = new Map([['.github/workflows/a.yml', 'on:\n  pull_request:\n    paths: [x]\n  push:\n    branches: [main]\n']]);
+  assert.deepEqual(rulesOf(checkWorkflows(bad)), ['CTL-009/pull-request-filter']);
+  const good = new Map([['.github/workflows/a.yml', 'on:\n  pull_request:\n  push:\n    branches: [main]\n    paths: [x]\njobs:\n  j:\n    paths: x\n']]);
+  assert.deepEqual(checkWorkflows(good), []);
+});
+
 test('every documentation rule has a fix', () => {
-  for (const rule of ['DOC-001/unknown-id', 'DOC-002/duplicate', 'DOC-004/length', 'DOC-007/link', 'DOC-008/file-name', 'DOC-009/index']) {
+  for (const rule of ['DOC-001/unknown-id', 'DOC-002/duplicate', 'DOC-004/length', 'DOC-007/link', 'DOC-008/file-name', 'DOC-009/index', 'CTL-009/pull-request-filter']) {
     assert.ok(fixFor(rule), rule);
   }
 });

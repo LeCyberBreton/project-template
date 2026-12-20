@@ -21,6 +21,7 @@ const FIX = {
   'DOC-007': 'Fix the path or the anchor. A planned topic is named without a link.',
   'DOC-008': 'Rename the file "N_subject.md": number, lowercase, no accent or space.',
   'DOC-009': 'Add a row for the file in the index table.',
+  'CTL-009': 'Remove the paths / paths-ignore / branches-ignore filter: a check that does not run blocks the PR.',
 };
 
 export function fixFor(rule) {
@@ -84,6 +85,23 @@ export function checkLinks(files) {
           findings.push({ path: where, rule: 'DOC-007/anchor', match: target });
         }
       }
+    });
+  }
+  return findings;
+}
+
+// A workflow must always run on a pull request: a required check that is
+// skipped by a filter stays "pending" and blocks the merge (CTL-009).
+export function checkWorkflows(files) {
+  const findings = [];
+  for (const [path, text] of files) {
+    if (!/^\.github\/workflows\/[^/]+\.ya?ml$/.test(path)) continue;
+    let inPullRequest = false;
+    text.split('\n').forEach((line, i) => {
+      if (/^  \S/.test(line)) inPullRequest = /^  pull_request(_target)?:/.test(line);
+      else if (/^\S/.test(line)) inPullRequest = false;
+      const m = inPullRequest && line.match(/^    (paths|paths-ignore|branches-ignore):/);
+      if (m) findings.push({ path: `${path}:${i + 1}`, rule: 'CTL-009/pull-request-filter', match: m[1] });
     });
   }
   return findings;

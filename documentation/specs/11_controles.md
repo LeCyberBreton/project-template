@@ -44,6 +44,7 @@ projet lui-même peut être écrit dans n'importe quel langage.
 | [DOC-001](1_introduction.md#exigences), DOC-002 | Identifiant d'exigence cité mais jamais défini, ou défini deux fois |
 | DOC-004 | Spec ou profil de plus de 200 lignes |
 | DOC-007 | Lien relatif vers un fichier ou une ancre qui n'existe pas |
+| CTL-009 | Filtre `paths` ou `branches-ignore` sur `pull_request` dans un workflow |
 | DOC-008, DOC-009 | Spec mal nommée, ou absente de son index |
 | [COM-010](6_commits.md#signature) | Signature SSH non configurée (avertissement du `pre-commit` seulement) |
 
@@ -81,6 +82,10 @@ pas lui-même les mots qu'il interdit.
   (`actionlint` en Go, `zizmor` en Rust) ne tournent qu'en CI, pour ne pas
   imposer leur installation. Leurs versions sont écrites dans le workflow et
   mises à jour à la main, car Dependabot ne les suit pas.
+- **CTL-009** Un workflow dont le contrôle est obligatoire
+  (CTL-002) NE DOIT PAS avoir de filtre
+  `paths` ni `branches-ignore` sur `pull_request` : un contrôle qui ne
+  s'exécute pas reste « en attente » et bloque la PR.
 
 ## CI
 
@@ -90,7 +95,7 @@ pas lui-même les mots qu'il interdit.
 | `privacy / commits` | PR | Chaque commit de la PR |
 | `privacy / pull request text` | PR ouverte ou modifiée | Titre et description de la PR ([PR-013](7_pull_requests.md#contenu-dune-pr)) |
 | `docs / check` | PR et `main` | Tests des règles et analyse de la documentation |
-| `workflows / lint` | PR et `main`, si `.github/workflows` change | Syntaxe (`actionlint`) et sécurité (`zizmor`) des workflows ([CHA-023](9_dependances.md#actions-github)) |
+| `workflows / lint` | PR et `main` | Syntaxe (`actionlint`) et sécurité (`zizmor`) des workflows ([CHA-023](9_dependances.md#actions-github)) |
 | `dependency review` | PR | Dépendances vulnérables ajoutées ([CHA-011](9_dependances.md#mises-à-jour)) |
 
 Le contrôle de la description se relance dès qu'elle est modifiée : il
