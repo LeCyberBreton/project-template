@@ -18,6 +18,11 @@ l'ensemble.
   être désactivés quand le gestionnaire le permet (par exemple
   `ignore-scripts=true` dans `.npmrc`), sauf besoin justifié.
 - **CHA-005** Seul le registre public officiel PEUT être utilisé.
+- **CHA-006** Avant d'ajouter une dépendance, son nom exact DOIT être
+  vérifié sur le registre officiel : existence, éditeur, ancienneté et
+  popularité. Un agent d'IA peut proposer un paquet qui n'existe pas, ou
+  dont le nom ressemble à un vrai (*slopsquatting*) : un attaquant peut
+  publier ce nom pour y mettre du code malveillant.
 
 ## Mises à jour
 

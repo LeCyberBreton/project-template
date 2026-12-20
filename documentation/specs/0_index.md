@@ -19,6 +19,8 @@ ajoutée ici (voir [les règles de rédaction](1_introduction.md)).
 | [10_agents_ia.md](10_agents_ia.md) | Encadrement des agents d'IA | `IA` |
 | [11_controles.md](11_controles.md) | Contrôles automatisés (hooks, CI, `test/privacy`) | `CTL` |
 | [12_nouveau_projet.md](12_nouveau_projet.md) | Liste à suivre pour démarrer un projet | `NEW` |
+| [13_specifier_une_fonctionnalite.md](13_specifier_une_fonctionnalite.md) | Écrire la spec d'une fonctionnalité avant de la coder | `FON` |
+| [14_taches_longues.md](14_taches_longues.md) | Notes de suivi des travaux sur plusieurs sessions | `TAC` |
 
 ## Profils techniques
 
