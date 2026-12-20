@@ -18,6 +18,10 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
 - **CONF-004** Les noms de branches, de tags, les messages de commit, les
   titres et descriptions de pull requests NE DOIVENT contenir aucune
   donnée personnelle ni journal brut copié-collé.
+- **CONF-005** Seule exception à CONF-001 pour l'auteur : le robot
+  `dependabot[bot]`, qui ouvre les PR de mise à jour des dépendances
+  ([CHA-010](9_dependances.md#mises-à-jour)). Ses commits sont fusionnés en
+  *Squash and merge*, donc signés par GitHub.
 
 ## Secrets et identifiants techniques
 

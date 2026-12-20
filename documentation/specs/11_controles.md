@@ -2,8 +2,8 @@
 
 Ce fichier décrit les contrôles qui font respecter les specs sans compter
 sur la vigilance humaine. Ils sont rangés dans `test/privacy` et
-s'exécutent à deux moments : sur le poste, avant chaque commit, et dans
-GitHub Actions, avant chaque fusion.
+`test/docs`, et s'exécutent à deux moments : sur le poste, avant chaque
+commit, et dans GitHub Actions, avant chaque fusion.
 
 ## Outils
 
@@ -14,6 +14,9 @@ GitHub Actions, avant chaque fusion.
 | `test/privacy/check-commits.mjs` | Vérifie l'auteur, le committer, la date et le message des commits |
 | `test/privacy/check-text.mjs` | Vérifie un message de commit, ou le titre et la description d'une PR |
 | `test/privacy/privacy.test.mjs` | Teste les règles elles-mêmes avec de faux exemples |
+| `test/docs/docs.mjs` | Règles de la documentation : liens, ancres, identifiants, index |
+| `test/docs/check-docs.mjs` | Applique ces règles à tous les fichiers suivis |
+| `test/docs/docs.test.mjs` | Teste les règles de la documentation avec de faux fichiers |
 
 Les contrôles n'utilisent que Node.js (version 22 ou plus), sans
 dépendance externe. Node.js sert uniquement d'outil de vérification : le
@@ -37,6 +40,11 @@ projet lui-même peut être écrit dans n'importe quel langage.
 | CONF-032 | Adresse `*.workers.dev` sans le pseudonyme |
 | CONF-041 | Courriel hors domaines réservés et adresse masquée |
 | CONF-043 | Numéro de téléphone au format réel |
+| [DOC-001](1_introduction.md#exigences), DOC-002 | Identifiant d'exigence cité mais jamais défini, ou défini deux fois |
+| DOC-004 | Spec ou profil de plus de 200 lignes |
+| DOC-007 | Lien relatif vers un fichier ou une ancre qui n'existe pas |
+| DOC-008, DOC-009 | Spec mal nommée, ou absente de son index |
+| [COM-010](6_commits.md#signature) | Signature SSH non configurée (avertissement du `pre-commit` seulement) |
 
 Les noms d'outils interdits sont stockés en base64 (un simple encodage
 réversible) dans `rules.mjs`, pour que le fichier de règles ne contienne
@@ -52,8 +60,8 @@ pas lui-même les mots qu'il interdit.
   ```
 
   Un *hook* est un script que Git lance automatiquement : `pre-commit`
-  vérifie l'identité Git et les fichiers ajoutés, `commit-msg` vérifie le
-  message.
+  vérifie l'identité Git, la configuration de la signature et les fichiers
+  ajoutés, `commit-msg` vérifie le message.
 - **CTL-002** Les contrôles CI ci-dessous DOIVENT être obligatoires avant
   fusion ([GH-044](3_reglages_github.md#dépôt--rules--rulesets)).
 - **CTL-003** Toute nouvelle règle DOIT être ajoutée à `rules.mjs` avec au
@@ -63,6 +71,11 @@ pas lui-même les mots qu'il interdit.
   concaténation, pour que le fichier de test passe lui-même l'analyse.
 - **CTL-005** Seuls `LICENSE` et `package-lock.json` sont exclus de
   l'analyse du contenu. Toute nouvelle exclusion DOIT être justifiée ici.
+- **CTL-006** Chaque refus DOIT indiquer, en plus de l'exigence en cause,
+  comment le corriger (champ `fix` des règles, avec un test qui l'impose) :
+  le message s'adresse autant à un humain qu'à un agent.
+- **CTL-007** `npm run check` DOIT lancer l'ensemble des contrôles locaux.
+  Tout nouveau contrôle y est ajouté.
 
 ## CI
 
@@ -71,6 +84,7 @@ pas lui-même les mots qu'il interdit.
 | `privacy / files` | PR et `main` | Tests des règles et analyse de tous les fichiers |
 | `privacy / commits` | PR | Chaque commit de la PR |
 | `privacy / pull request text` | PR ouverte ou modifiée | Titre et description de la PR ([PR-013](7_pull_requests.md#contenu-dune-pr)) |
+| `docs / check` | PR et `main` | Tests des règles et analyse de la documentation |
 | `dependency review` | PR | Dépendances vulnérables ajoutées ([CHA-011](9_dependances.md#mises-à-jour)) |
 
 Le contrôle de la description se relance dès qu'elle est modifiée : il
@@ -79,8 +93,11 @@ suffit de corriger le texte pour débloquer la PR.
 ## Commandes utiles
 
 ```sh
-npm run test:privacy   # teste les règles
+npm run check          # lance tous les contrôles ci-dessous
+npm run test:privacy   # teste les règles de confidentialité
 npm run privacy:scan   # analyse tous les fichiers suivis
+npm run test:docs      # teste les règles de la documentation
+npm run docs:check     # vérifie liens, ancres et identifiants
 ```
 
 ## Limites

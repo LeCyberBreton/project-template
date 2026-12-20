@@ -55,6 +55,7 @@ export const CONTENT_RULES = [
   {
     id: 'CONF-002/tool-name',
     description: 'AI tool or vendor name',
+    fix: 'Remove the tool or vendor name; describe what the change does instead.',
     find: (text) => {
       const m = text.match(new RegExp(TOOL_NAMES_RE.source, 'gi'));
       return m ?? [];
@@ -63,6 +64,7 @@ export const CONTENT_RULES = [
   {
     id: 'CONF-002/trailer',
     description: 'co-author trailer or "generated" signature',
+    fix: 'Delete the co-author trailer or the "generated" line from the message.',
     find: (text) => {
       const re = new RegExp('^\\s*co' + '-authored-by\\s*:.*$|generated (with|by)\\s*\\[', 'gim');
       return text.match(re) ?? [];
@@ -71,11 +73,13 @@ export const CONTENT_RULES = [
   {
     id: 'CONF-010/private-key',
     description: 'private key block',
+    fix: 'Remove the key from the file and from history, then revoke it and create a new one.',
     find: (text) => text.match(/-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}/g) ?? [],
   },
   {
     id: 'CONF-010/token',
     description: 'token with a known format',
+    fix: 'Remove the token, revoke it at its provider, and read it from an environment variable.',
     find: (text) =>
       text.match(
         /\b(gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9_-]{20,})\b/g,
@@ -84,22 +88,26 @@ export const CONTENT_RULES = [
   {
     id: 'CONF-012/account-id',
     description: 'Cloudflare account id or other 32-character hexadecimal id',
+    fix: 'Replace the id with a placeholder such as <account-id>, or read it from an environment variable.',
     find: (text) => text.match(/\b[0-9a-f]{32}\b/gi) ?? [],
   },
   {
     id: 'CONF-012/wrangler-account-id',
     description: 'account_id written in Wrangler configuration',
+    fix: 'Delete account_id from the Wrangler file; set CLOUDFLARE_ACCOUNT_ID in the environment.',
     find: (text) => text.match(/^\s*"?account_id"?\s*[=:]/gm) ?? [],
   },
   {
     id: 'CONF-020/absolute-path',
     description: 'absolute path of a workstation',
+    fix: 'Use a path relative to the repository, or a placeholder such as <project>/src.',
     find: (text) =>
       text.match(/(\/home\/[A-Za-z0-9_.-]+|\/Users\/[A-Za-z0-9_.-]+|[A-Za-z]:\\Users\\[A-Za-z0-9_.-]+)/g) ?? [],
   },
   {
     id: 'CONF-021/ip-address',
     description: 'IPv4 address outside documentation ranges',
+    fix: 'Use an address from the documentation ranges: 192.0.2.x, 198.51.100.x or 203.0.113.x.',
     find: (text) => {
       const out = [];
       for (const m of matchAll(/(?<![\d.])(\d{1,3}(?:\.\d{1,3}){3})(?![\d.])/g, text)) {
@@ -112,6 +120,7 @@ export const CONTENT_RULES = [
   {
     id: 'CONF-032/workers-dev',
     description: 'workers.dev address without the maintainer pseudonym',
+    fix: 'Use the address <name>.LeCyberBreton.workers.dev.',
     find: (text) => {
       const out = [];
       for (const m of matchAll(/\b[a-z0-9-]+\.([a-z0-9-]+)\.workers\.dev\b/gi, text)) {
@@ -123,6 +132,7 @@ export const CONTENT_RULES = [
   {
     id: 'CONF-041/email',
     description: 'email address outside reserved domains',
+    fix: 'Use a fictional address under example.com, example.org or .test.',
     find: (text) => {
       const out = [];
       for (const m of matchAll(EMAIL_RE, text)) {
@@ -134,6 +144,7 @@ export const CONTENT_RULES = [
   {
     id: 'CONF-043/phone',
     description: 'phone number in a real format',
+    fix: 'Replace the number with a placeholder such as +33 X XX XX XX XX.',
     find: (text) =>
       text.match(/(?<![\w+])(?:\+33[ .-]?|0)[1-9](?:[ .-]?\d{2}){4}(?!\w)/g) ?? [],
   },
@@ -144,21 +155,25 @@ export const PATH_RULES = [
   {
     id: 'CONF-011/env-file',
     description: 'real environment file',
+    fix: 'Untrack the file (git rm --cached <file>) and commit a .env.example with fictional values.',
     test: (p) => /(^|\/)(\.env(\..+)?|\.dev\.vars(\..+)?)$/.test(p) && !/\.example$/.test(p),
   },
   {
     id: 'CONF-010/key-file',
     description: 'key or certificate file',
+    fix: 'Untrack the file (git rm --cached <file>), revoke the key and keep it outside the repository.',
     test: (p) => /\.(pem|key|p12|pfx)$/i.test(p) || /(^|\/)id_(rsa|ed25519|ecdsa)/.test(p),
   },
   {
     id: 'CONF-022/system-file',
     description: 'operating system or local settings file',
+    fix: 'Untrack the file (git rm --cached <file>) and add it to .gitignore.',
     test: (p) => /(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(p) || /\.local\.[^/]+$/.test(p),
   },
   {
     id: 'CONF-031/tool-file',
     description: 'file named after an AI tool',
+    fix: 'Rename the file: only AGENTS.md may hold agent instructions.',
     test: (p) => TOOL_NAMES_RE.test(p.replace(/[._/-]/g, ' ')),
   },
 ];
@@ -171,6 +186,27 @@ export function hasImageMetadata(path, buffer) {
   if (/\.jpe?g$/i.test(path)) return buffer.includes(Buffer.from('Exif\0\0'));
   if (/\.png$/i.test(path)) return buffer.includes(Buffer.from('eXIf'));
   return false;
+}
+
+// Fixes for the checks that are not content or path rules.
+const OTHER_FIXES = {
+  'CONF-001': 'Set the identity (COM-001), then rewrite the commits: git rebase origin/main --exec "git commit --amend --no-edit --reset-author -S"',
+  'CONF-003': 'Run export TZ=UTC before committing (COM-030); rebase with TZ=UTC to fix existing commits.',
+  'CONF-023/image-metadata': 'Strip the metadata from the image (for example exiftool -all= <file>) and commit it again.',
+};
+
+// How to fix a finding, from its rule id ("CONF-020/absolute-path" or "CONF-001").
+export function fixFor(id) {
+  const rule = [...CONTENT_RULES, ...PATH_RULES].find((r) => r.id === id);
+  return rule?.fix ?? OTHER_FIXES[id];
+}
+
+// Prints findings ("<where>  [<rule>]  <match>"), then one fix per rule.
+export function report(findings, specPath, fix = fixFor) {
+  for (const f of findings) console.error(`${f.path}  [${f.rule}]  ${f.match}`);
+  console.error('\nHow to fix:');
+  for (const rule of new Set(findings.map((f) => f.rule))) console.error(`  [${rule}]  ${fix(rule)}`);
+  console.error(`\n${findings.length} finding(s). See ${specPath}`);
 }
 
 export function scanText(text) {

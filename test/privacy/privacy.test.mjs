@@ -3,7 +3,7 @@
 // Bad samples are built at run time so that this file passes the scan.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { TOOL_NAMES, hasImageMetadata, scanPath, scanText } from './rules.mjs';
+import { CONTENT_RULES, PATH_RULES, TOOL_NAMES, fixFor, hasImageMetadata, scanPath, scanText } from './rules.mjs';
 
 const at = '@';
 const rulesOf = (text) => scanText(text).map((f) => f.rule);
@@ -67,4 +67,11 @@ test('path rules accept allowed files', () => {
 test('image metadata is detected', () => {
   assert.ok(hasImageMetadata('a.jpg', Buffer.from('\xff\xd8\xff\xe1..Exif\0\0', 'latin1')));
   assert.ok(!hasImageMetadata('a.jpg', Buffer.from('\xff\xd8\xff\xdb', 'latin1')));
+});
+
+test('every finding comes with a fix', () => {
+  const ids = [...CONTENT_RULES, ...PATH_RULES].map((r) => r.id);
+  for (const id of [...ids, 'CONF-001', 'CONF-003', 'CONF-023/image-metadata']) {
+    assert.ok(fixFor(id), `no fix for ${id}`);
+  }
 });

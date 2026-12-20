@@ -25,7 +25,7 @@ Les mots-clés suivants ont le sens de la RFC 2119 :
 - **DOC-002** Un identifiant NE DOIT jamais être réutilisé. Une exigence
   supprimée est marquée `(retirée)` au lieu d'être effacée.
 - **DOC-003** Chaque exigence vérifiable DEVRAIT être liée à un contrôle
-  automatisé de `test/privacy` ou de la CI.
+  automatisé de `test/privacy`, de `test/docs` ou de la CI.
 - **DOC-004** Un fichier de spec NE DOIT PAS dépasser **200 lignes**.
   Au-delà, le sujet est découpé en plusieurs fichiers.
 - **DOC-005** Un fichier DOIT traiter **un seul sujet**.

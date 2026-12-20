@@ -3,7 +3,7 @@
 // pull request described by GITHUB_EVENT_PATH (--pull-request).
 // Usage: node test/privacy/check-text.mjs <file> | --pull-request
 import { readFileSync } from 'node:fs';
-import { scanText } from './rules.mjs';
+import { report, scanText } from './rules.mjs';
 
 let label;
 let text;
@@ -21,10 +21,9 @@ if (process.argv[2] === '--pull-request') {
     .join('\n');
 }
 
-const findings = scanText(text);
-for (const f of findings) console.error(`${label}  [${f.rule}]  ${f.match}`);
+const findings = scanText(text).map((f) => ({ path: label, ...f }));
 if (findings.length > 0) {
-  console.error('\nRemove these mentions (see documentation/specs/2_confidentialite.md).');
+  report(findings, 'documentation/specs/2_confidentialite.md');
   process.exit(1);
 }
 console.log(`Privacy check passed for ${label}.`);
