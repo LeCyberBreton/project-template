@@ -2,7 +2,7 @@
 // Checks the identity and message of every commit in a range.
 // Usage: node test/privacy/check-commits.mjs <base>..<head>
 import { execFileSync } from 'node:child_process';
-import { DEPENDABOT, GITHUB_COMMITTER, MAINTAINER, MAINTAINER_EMAIL_RE, fixFor, report, scanText } from './rules.mjs';
+import { DEPENDABOT, GITHUB_COMMITTER, MAINTAINER, MAINTAINER_EMAIL_RE, checkSubject, fixFor, report, scanText } from './rules.mjs';
 
 const range = process.argv[2];
 if (!range) {
@@ -34,7 +34,10 @@ for (const c of commits) {
   if (!isGitHub && !date.endsWith('+0000')) {
     warnings.push(`${id}  [CONF-003]  author date is not UTC. ${fixFor('CONF-003')}`);
   }
-  for (const f of scanText(body)) errors.push({ path: id, ...f });
+  // Dependabot titles are generated and often exceed the length limit (COM-024).
+  const subject = body.split('\n')[0];
+  const options = { allowGenerated: true, ...(isDependabot ? { maxLength: Infinity } : {}) };
+  for (const f of [...checkSubject(subject, options), ...scanText(body)]) errors.push({ path: id, ...f });
 }
 
 for (const w of warnings) console.warn(`warning: ${w}`);

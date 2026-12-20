@@ -75,6 +75,15 @@ l'exigence concernée.
   une mauvaise identité : `TZ=UTC git rebase origin/main --exec "git commit
   --amend --no-edit --reset-author -S"`.
 
+### Le commit ou le titre de PR est refusé (`COM-020`, `COM-021`, `COM-022`)
+
+- **Cause** : la première ligne ne suit pas `type: description`, utilise un
+  type non autorisé ou dépasse 72 caractères
+  ([COM-020 à COM-022](6_commits.md#format-des-messages)).
+- **Correction** : reformuler le message. Dernier commit :
+  `git commit --amend` ; commits plus anciens : `git rebase -i` ; titre de
+  PR : le modifier sur GitHub, le contrôle se relance seul.
+
 ### Un contrôle de confidentialité refuse un fichier
 
 - **Cause** : une règle de [confidentialité](2_confidentialite.md) détecte un

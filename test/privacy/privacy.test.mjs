@@ -3,7 +3,7 @@
 // Bad samples are built at run time so that this file passes the scan.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CONTENT_RULES, PATH_RULES, TOOL_NAMES, fixFor, hasImageMetadata, scanPath, scanText } from './rules.mjs';
+import { CONTENT_RULES, PATH_RULES, TOOL_NAMES, checkSubject, fixFor, hasImageMetadata, scanPath, scanText } from './rules.mjs';
 
 const at = '@';
 const rulesOf = (text) => scanText(text).map((f) => f.rule);
@@ -72,7 +72,32 @@ test('image metadata is detected', () => {
 
 test('every finding comes with a fix', () => {
   const ids = [...CONTENT_RULES, ...PATH_RULES].map((r) => r.id);
-  for (const id of [...ids, 'CONF-001', 'CONF-003', 'CONF-023/image-metadata']) {
+  for (const id of [...ids, 'CONF-001', 'CONF-003', 'CONF-023/image-metadata', 'COM-020/format', 'COM-021/type', 'COM-022/length']) {
     assert.ok(fixFor(id), `no fix for ${id}`);
   }
+});
+
+const subjectRules = (s, o) => checkSubject(s, o).map((f) => f.rule);
+
+test('commit subject: accepts the allowed formats', () => {
+  for (const s of ['feat: add a form', 'fix(api): handle an empty form', 'ci!: drop the old runner', 'security: pin the actions']) {
+    assert.deepEqual(subjectRules(s), [], s);
+  }
+  assert.deepEqual(subjectRules('x'.repeat(0) + 'docs: ' + 'a'.repeat(66)), []); // exactly 72 characters
+});
+
+test('commit subject: catches a wrong format, type or length', () => {
+  assert.deepEqual(subjectRules('Add a form'), ['COM-020/format']);
+  assert.deepEqual(subjectRules('feat:no space'), ['COM-020/format']);
+  assert.deepEqual(subjectRules('feat: '), ['COM-020/format']);
+  assert.deepEqual(subjectRules('update: add a form'), ['COM-021/type']);
+  assert.deepEqual(subjectRules('docs: ' + 'a'.repeat(67)), ['COM-022/length']);
+});
+
+test('commit subject: git-generated messages and Dependabot are handled', () => {
+  assert.deepEqual(subjectRules('Merge branch main'), ['COM-020/format']);
+  assert.deepEqual(subjectRules('Merge branch main', { allowGenerated: true }), []);
+  assert.deepEqual(subjectRules('fixup! feat: add a form'), ['COM-020/format']);
+  assert.deepEqual(subjectRules('fixup! feat: add a form', { allowFixup: true }), []);
+  assert.deepEqual(subjectRules('build(deps-dev): bump ' + 'a'.repeat(80), { maxLength: Infinity }), []);
 });
