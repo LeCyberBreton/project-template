@@ -60,5 +60,34 @@ l'ensemble des fichiers, règles et contrôles qui guident un agent.
   commentaire public) : l'injection d'instructions dans le contenu externe
   pourrait alors exfiltrer ces données. Retirer au moins un des trois.
 
+## Données confiées à l'agent
+
+Tout ce qu'un agent lit ou reçoit (consigne, fichiers, sorties de
+commandes, captures d'écran) est envoyé au service de son éditeur : c'est un
+service tiers.
+
+- **IA-040** Une consigne, un fichier joint ou une capture d'écran NE DOIT
+  contenir aucune donnée personnelle réelle ni aucun secret. Seules les
+  valeurs fictives de [CONF-040 à CONF-046](2_confidentialite.md#données-de-test-et-exemples)
+  sont permises.
+- **IA-041** Un agent NE DOIT PAS lire de données de production qui
+  contiennent des données personnelles. Pour diagnostiquer un problème, on
+  fournit un jeu fictif ou anonymisé.
+- **IA-042** Avant d'adopter un agent, le mainteneur DOIT vérifier chez son
+  éditeur la localisation des données, la durée de conservation des échanges
+  et l'usage de ces échanges pour entraîner des modèles. Cet usage DOIT être
+  désactivé quand le service le permet. Si le projet traite des données
+  personnelles, l'éditeur est inscrit dans le registre
+  ([RGPD-041](5_donnees_personnelles.md#sécurité-et-transferts)).
+- **IA-043** Les transcripts de session (historique des échanges) PEUVENT
+  contenir des extraits de fichiers et de sorties de commandes. Ils restent
+  chez l'éditeur ou sur le poste, ne sont jamais versionnés
+  ([CONF-004](2_confidentialite.md#identité-et-historique-git)) et sont
+  supprimés une fois la tâche terminée, ou à l'échéance fixée par le service.
+
+Ces règles ne se vérifient pas automatiquement : le contenu d'une consigne
+ne passe par aucun contrôle du dépôt. Elles reposent sur le mainteneur
+([les limites](11_controles.md#limites)).
+
 La mise en œuvre (environnement, consigne, routine du mainteneur) est dans
 [faire travailler un agent](16_agents_environnement.md).
