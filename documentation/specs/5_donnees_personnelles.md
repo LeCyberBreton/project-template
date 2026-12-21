@@ -53,6 +53,8 @@ identifiant d'appareil, etc.
 
 - **RGPD-050** Une fuite de données personnelles DOIT être documentée et,
   si elle présente un risque, notifiée à la CNIL sous 72 heures.
+  La procédure complète est dans
+  [les incidents](18_incidents.md#violation-de-données-personnelles).
 
 ## Références
 

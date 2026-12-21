@@ -24,6 +24,7 @@ ajoutée ici (voir [les règles de rédaction](1_introduction.md)).
 | [15_depannage.md](15_depannage.md) | Erreurs fréquentes : symptôme, cause, correction | `DPN` |
 | [16_agents_environnement.md](16_agents_environnement.md) | Faire travailler un agent d'IA : environnement, consigne, routine | `IAE` |
 | [17_journalisation.md](17_journalisation.md) | Journaux techniques et de sécurité, durée de conservation, alertes | `JOU` |
+| [18_incidents.md](18_incidents.md) | Réagir à un incident, notifier une violation, traiter une vulnérabilité signalée | `INC` |
 
 ## Profils techniques
 

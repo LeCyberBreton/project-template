@@ -25,6 +25,17 @@ Seule la dernière version de la branche `main` reçoit des correctifs.
 
 ## Traitement
 
-1. Accusé de réception du signalement.
-2. Analyse et correctif dans un avis de sécurité privé.
-3. Publication de l'avis une fois le correctif disponible.
+1. Accusé de réception sous 7 jours.
+2. Première évaluation sous 14 jours.
+3. Correctif dans un avis de sécurité privé.
+4. Publication de l'avis une fois le correctif disponible, au plus tard 90
+   jours après le signalement, avec un identifiant CVE si la faille le
+   justifie. Vous êtes remercié dans l'avis, sauf si vous préférez rester
+   anonyme.
+
+## Bonne foi
+
+Un signalement de bonne foi, sans accès à des données qui ne sont pas les
+vôtres ni perturbation du service, ne donne lieu à aucune poursuite de la
+part du projet. Le détail est dans
+[la spec sur les incidents](documentation/specs/18_incidents.md).
