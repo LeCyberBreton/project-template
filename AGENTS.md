@@ -13,7 +13,7 @@ Ce fichier reste court : les règles détaillées sont dans les specs.
 
 - Aucun secret, jeton, identifiant de compte cloud ni donnée personnelle réelle.
 - Données de test : prénoms `Martin` et `Jean`, domaines `example.com`,
-  `example.org` ou `.test`.
+  `example.org`, `example.net` ou `.test`.
 - Aucun chemin absolu du poste, nom de machine ni adresse IP réelle.
 - Commits : auteur `LeCyberBreton` avec l'adresse masquée GitHub, aucun
   trailer de co-auteur, aucune mention « generated with » ni nom d'outil d'IA.

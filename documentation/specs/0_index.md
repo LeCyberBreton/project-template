@@ -35,4 +35,5 @@ Les règles propres à une technologie (langage, hébergeur) sont dans
 ## Contrôles automatisés
 
 Les vérifications associées aux exigences sont décrites dans
-[11_controles.md](11_controles.md) et rangées dans `test/privacy`.
+[11_controles.md](11_controles.md) et rangées dans `test/privacy`,
+`test/docs` et `test/github`.

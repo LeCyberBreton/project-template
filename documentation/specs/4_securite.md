@@ -47,6 +47,33 @@ référentiel qui liste ce qu'une application doit vérifier pour être sûre.
   algorithme (fixé côté serveur, jamais lu dans le jeton), sa signature, son
   expiration et son destinataire.
 
+## En-têtes HTTP
+
+- **SEC-030** Chaque réponse DOIT envoyer une politique de sécurité du
+  contenu (`Content-Security-Policy`) restrictive.
+- **SEC-031** Chaque réponse DOIT envoyer `Strict-Transport-Security`,
+  `X-Content-Type-Options: nosniff`, `Referrer-Policy` et
+  `Permissions-Policy`.
+- **SEC-032** Le partage entre origines (CORS) DOIT lister explicitement
+  les origines autorisées. Le joker `*` est interdit sur une route
+  authentifiée.
+
+## Erreurs et journaux
+
+- **SEC-040** Les erreurs internes DOIVENT être journalisées côté serveur
+  et renvoyer un message générique à l'utilisateur
+  (voir [CONF-051 et CONF-052](2_confidentialite.md#application-et-exécution)).
+- **SEC-041** Une erreur ou une exception inattendue DOIT refuser l'action
+  (échec fermé), jamais l'autoriser. Les ressources ouvertes sont
+  libérées, et l'état de la donnée reste cohérent (opération complète ou
+  annulée).
+
+## Secrets
+
+- **SEC-050** Les secrets DOIVENT être fournis par l'environnement
+  d'exécution (secrets de l'hébergeur, secrets GitHub), jamais par le code
+  (voir [CONF-010](2_confidentialite.md#secrets-et-identifiants-techniques)).
+
 ## Contrôle d'accès
 
 Le contrôle d'accès décide qui peut faire quoi : c'est la première
@@ -96,33 +123,6 @@ catégorie de l'OWASP Top 10 2025.
   adresses locales, privées et de métadonnées du cloud sont refusées, et les
   redirections ne sont pas suivies.
 
-## En-têtes HTTP
-
-- **SEC-030** Chaque réponse DOIT envoyer une politique de sécurité du
-  contenu (`Content-Security-Policy`) restrictive.
-- **SEC-031** Chaque réponse DOIT envoyer `Strict-Transport-Security`,
-  `X-Content-Type-Options: nosniff`, `Referrer-Policy` et
-  `Permissions-Policy`.
-- **SEC-032** Le partage entre origines (CORS) DOIT lister explicitement
-  les origines autorisées. Le joker `*` est interdit sur une route
-  authentifiée.
-
-## Erreurs et journaux
-
-- **SEC-040** Les erreurs internes DOIVENT être journalisées côté serveur
-  et renvoyer un message générique à l'utilisateur
-  (voir [CONF-051 et CONF-052](2_confidentialite.md#application-et-exécution)).
-- **SEC-041** Une erreur ou une exception inattendue DOIT refuser l'action
-  (échec fermé), jamais l'autoriser. Les ressources ouvertes sont
-  libérées, et l'état de la donnée reste cohérent (opération complète ou
-  annulée).
-
-## Secrets
-
-- **SEC-050** Les secrets DOIVENT être fournis par l'environnement
-  d'exécution (secrets de l'hébergeur, secrets GitHub), jamais par le code
-  (voir [CONF-010](2_confidentialite.md#secrets-et-identifiants-techniques)).
-
 ## Correspondance avec l'ASVS 5.0
 
 Chaque chapitre de l'ASVS 5.0 est rattaché à des exigences du modèle. Une
@@ -144,9 +144,9 @@ quand il s'applique (SEC-002).
 | V11 Cryptographie | SEC-022, SEC-070, SEC-072 |
 | V12 Communication sécurisée | SEC-031, SEC-071, SEC-073 |
 | V13 Configuration | SEC-050, SEC-083, [DEP-011](8_deploiement.md#configuration) |
-| V14 Protection des données | [RGPD](5_donnees_personnelles.md), SEC-072 |
+| V14 Protection des données | [RGPD](5_donnees_personnelles.md), [DRO](19_droits_et_information.md), SEC-072 |
 | V15 Code sûr et architecture | [CHA](9_dependances.md), [spec de fonctionnalité](13_specifier_une_fonctionnalite.md), SEC-041 |
-| V16 Journalisation et erreurs | SEC-040, SEC-041, CONF-051, CONF-052 |
+| V16 Journalisation et erreurs | SEC-040, SEC-041, CONF-051, CONF-052, [JOU](17_journalisation.md) |
 | V17 WebRTC | à préciser par le projet |
 
 ## Contrôles

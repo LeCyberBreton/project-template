@@ -128,6 +128,11 @@ liste et à [11_controles.md](11_controles.md#ci).
 - **GH-052** Le jeton d'API de l'hébergeur DOIT avoir les permissions minimales
   nécessaires au déploiement.
 
+## Dépôt : autres réglages
+
+- **GH-060** *Pages* désactivé sauf besoin explicite.
+- **GH-061** *Webhooks* et *Deploy keys* : aucun, sauf besoin documenté.
+- **GH-062** *Collaborators* : uniquement le mainteneur.
 ## Vérification des réglages
 
 À faire après la création du dépôt, puis à chaque changement de réglage.
@@ -147,9 +152,3 @@ liste et à [11_controles.md](11_controles.md#ci).
   chaque écart. Il utilise la commande `gh`, connectée avec un compte
   administrateur du dépôt. Les réglages du compte (GH-001 à GH-007),
   GH-023, GH-051 et GH-052 restent à vérifier à la main.
-
-## Dépôt : autres réglages
-
-- **GH-060** *Pages* désactivé sauf besoin explicite.
-- **GH-061** *Webhooks* et *Deploy keys* : aucun, sauf besoin documenté.
-- **GH-062** *Collaborators* : uniquement le mainteneur.

@@ -68,7 +68,10 @@ Chaque étape renvoie vers la règle qu'elle applique.
 - **NEW-027** Reprendre ou supprimer le dossier `examples` : il contient du
   code d'exemple que le projet peut copier
   ([JOU-014](17_journalisation.md#journaux-de-sécurité)). Supprimé, retirer
-  aussi le script `test:examples` de `package.json`.
+  aussi le script `test:examples` de `package.json`, son appel dans le script
+  `check` de `package.json` (sinon `npm run check` échoue), l'étape « Test the
+  examples » de `.github/workflows/docs.yml` et la ligne correspondante de
+  [11_controles.md](11_controles.md#outils).
 
 ## 4. Avant les premières données personnelles
 
@@ -79,6 +82,14 @@ Chaque étape renvoie vers la règle qu'elle applique.
   violation ([INC-021](18_incidents.md#violation-de-données-personnelles)),
   et vérifier si le projet relève du règlement sur la cyber-résilience
   ([INC-050](18_incidents.md#obligations-propres-à-un-produit-commercial)).
+
+- **NEW-033** Avant la première collecte, rédiger la politique de
+  confidentialité, ouvrir le canal des demandes de droits et conserver
+  l'accord de traitement de chaque sous-traitant
+  ([DRO-001, DRO-010 et DRO-020](19_droits_et_information.md#informer-les-personnes)).
+- **NEW-034** Fixer dans la spec du projet les durées de conservation des
+  journaux et les alertes à mettre en place
+  ([JOU-020 et JOU-030](17_journalisation.md#conservation-accès-et-intégrité)).
 
 ## 5. Quand du code existe
 
