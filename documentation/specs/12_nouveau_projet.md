@@ -23,7 +23,8 @@ Chaque étape renvoie vers la règle qu'elle applique.
   dès le premier envoi : des PR de mise à jour peuvent arriver tout de
   suite. Ce n'est pas une erreur.
 - **NEW-003** Faire la [vérification des réglages](3_reglages_github.md#vérification-des-réglages)
-  (GH-070 à GH-073).
+  (GH-070 à GH-074) ; `npm run github:check` en fait l'essentiel une fois
+  le dépôt cloné.
 
 ## 2. Sur le poste
 
@@ -56,6 +57,7 @@ Chaque étape renvoie vers la règle qu'elle applique.
   ([CHA-030](9_dependances.md#évaluation)) : le garder, ou le supprimer. Gardé,
   il publie les résultats du projet, et l'action `ossf/scorecard-action@*`
   DOIT figurer dans la liste de [GH-030](3_reglages_github.md#dépôt--actions--general).
+  Supprimé, retirer aussi cette action de la liste.
 - **NEW-024** Ajouter les commandes de build et de test dans la section
   « Commandes » de [AGENTS.md](../../AGENTS.md).
 

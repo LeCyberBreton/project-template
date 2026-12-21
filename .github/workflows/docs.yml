@@ -27,5 +27,7 @@ jobs:
           node-version: 24
       - name: Test the documentation rules
         run: npm run -s test:docs
+      - name: Test the GitHub settings rules
+        run: npm run -s test:github
       - name: Check links, anchors and requirement ids
         run: npm run -s docs:check

@@ -19,6 +19,9 @@ commit, et dans GitHub Actions, avant chaque fusion.
 | `test/docs/docs.test.mjs` | Teste les règles de la documentation avec de faux fichiers |
 | `.github/workflows/workflows.yml` | Lance `actionlint` et `zizmor` sur les workflows (CI seulement) |
 | `.github/tools/` | Versions épinglées de ces deux outils (`go.mod`, `go.sum`, `Dockerfile`) |
+| `test/github/settings.mjs` | Réglages GitHub attendus ; listes lues dans [la spec](3_reglages_github.md) |
+| `test/github/check-settings.mjs` | Compare un dépôt réel à ces réglages, en lecture seule |
+| `test/github/settings.test.mjs` | Teste ces règles avec un dépôt fictif |
 
 Les contrôles n'utilisent que Node.js (version 22 ou plus), sans
 dépendance externe. Node.js sert uniquement d'outil de vérification : le
@@ -90,6 +93,10 @@ pas lui-même les mots qu'il interdit.
   (CTL-002) NE DOIT PAS avoir de filtre
   `paths` ni `branches-ignore` sur `pull_request` : un contrôle qui ne
   s'exécute pas reste « en attente » et bloque la PR.
+- **CTL-010** `npm run github:check` reste en dehors de `npm run check` et
+  de la CI : il demande le réseau et un accès administrateur, qu'aucun
+  workflow NE DOIT recevoir sous forme de secret pour cela
+  ([GH-074](3_reglages_github.md#vérification-des-réglages)).
 
 ## CI
 
@@ -98,7 +105,7 @@ pas lui-même les mots qu'il interdit.
 | `privacy / files` | PR et `main` | Tests des règles et analyse de tous les fichiers |
 | `privacy / commits` | PR | Chaque commit de la PR |
 | `privacy / pull request text` | PR ouverte ou modifiée | Titre et description de la PR ([PR-013](7_pull_requests.md#contenu-dune-pr)) |
-| `docs / check` | PR et `main` | Tests des règles et analyse de la documentation |
+| `docs / check` | PR et `main` | Tests des règles de documentation et de réglages, analyse de la documentation |
 | `workflows / lint` | PR et `main` | Syntaxe (`actionlint`) et sécurité (`zizmor`) des workflows ([CHA-023](9_dependances.md#actions-github)) |
 | `dependency review` | PR | Dépendances vulnérables ajoutées ([CHA-011](9_dependances.md#mises-à-jour)) |
 
@@ -113,6 +120,8 @@ npm run test:privacy   # teste les règles de confidentialité
 npm run privacy:scan   # analyse tous les fichiers suivis
 npm run test:docs      # teste les règles de la documentation
 npm run docs:check     # vérifie liens, ancres et identifiants
+npm run test:github    # teste les règles de réglages GitHub
+npm run github:check   # compare les réglages du dépôt réel (réseau, `gh`)
 ```
 
 Pour lancer les contrôles de workflows sur le poste, avec les versions de
