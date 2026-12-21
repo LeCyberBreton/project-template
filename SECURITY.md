@@ -5,7 +5,9 @@
 Ne publiez **pas** de vulnérabilité dans une issue publique.
 
 Utilisez le signalement privé de GitHub : onglet **Security**, puis
-**Report a vulnerability**. Seul le mainteneur du dépôt voit le rapport.
+**Report a vulnerability**, ou directement
+[ce formulaire](https://github.com/LeCyberBreton/project-template/security/advisories/new).
+Seul le mainteneur du dépôt voit le rapport.
 
 Merci d'indiquer :
 
