@@ -36,8 +36,9 @@ n'entre dans la branche principale.
   automatiques : les modifications de tests (aucun test affaibli,
   [IA-024](10_agents_ia.md#production-de-contenu)), la justification de
   chaque nouvelle dépendance ([CHA-001 et CHA-006](9_dependances.md#bibliothèques)),
-  la cohérence avec la spec de la fonctionnalité et la taille de la PR
-  (PR-012). Le modèle de PR reprend ces points.
+  la cohérence avec la spec de la fonctionnalité, y compris ses sections
+  « Données personnelles » et « Cas d'abus » ([FON-009 et FON-010](13_specifier_une_fonctionnalite.md#exigences)),
+  et la taille de la PR (PR-012). Le modèle de PR reprend ces points.
 
 ## Après la fusion
 
