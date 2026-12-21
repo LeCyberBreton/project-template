@@ -17,6 +17,19 @@ template** : ils DOIVENT être appliqués à la main sur chaque nouveau dépôt.
 - **GH-004** Une application tierce (agent d'IA, outil de CI) DOIT être
   installée avec **Only select repositories** : accès au seul dépôt utile
   (principe du moindre privilège).
+- **GH-005** *Password and authentication* : activer l'authentification à
+  deux facteurs avec une **clé d'accès** (*passkey*) ou une clé de sécurité
+  matérielle (FIDO2), qui résistent à l'hameçonnage. Le SMS NE DEVRAIT PAS
+  être le seul second facteur. Le compte du mainteneur peut modifier le
+  ruleset ([GH-040](#dépôt--rules--rulesets)) : le compromettre contourne
+  toutes les autres protections.
+- **GH-006** Conserver les **codes de récupération** hors ligne, dans un
+  lieu séparé du gestionnaire de mots de passe, et enregistrer au moins
+  deux moyens d'authentification (par exemple deux clés de sécurité).
+- **GH-007** Chaque trimestre, passer en revue *Settings > Applications*,
+  *SSH and GPG keys* et *Personal access tokens* : révoquer ce qui ne sert
+  plus. Un jeton personnel DOIT être à granularité fine (*fine-grained*),
+  limité à un dépôt et avec une date d'expiration.
 
 ## Dépôt : `General`
 
@@ -132,7 +145,7 @@ liste et à [11_controles.md](11_controles.md#ci).
 - **GH-074** Lancer `npm run github:check` : le script compare, en lecture
   seule, les réglages du dépôt à ce fichier et indique comment corriger
   chaque écart. Il utilise la commande `gh`, connectée avec un compte
-  administrateur du dépôt. Les réglages du compte (GH-001 à GH-004),
+  administrateur du dépôt. Les réglages du compte (GH-001 à GH-007),
   GH-023, GH-051 et GH-052 restent à vérifier à la main.
 
 ## Dépôt : autres réglages
