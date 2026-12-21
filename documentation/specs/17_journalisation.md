@@ -36,16 +36,15 @@ personnelles.
   [CONF-051](2_confidentialite.md#application-et-exécution), à ces
   conditions : l'adresse est **pseudonymisée** avant l'écriture (dernier
   octet mis à zéro en IPv4, 48 premiers bits conservés en IPv6, ou condensat
-  par HMAC avec une clé secrète renouvelée régulièrement) ; elle ne sort
+  par HMAC, un code d'authentification à clé secrète, avec une clé renouvelée
+  régulièrement) ; elle ne sort
   jamais des journaux de sécurité ; elle est inscrite au registre
   ([RGPD-010](5_donnees_personnelles.md#registre-et-durée-de-conservation))
   avec sa finalité (sécurité) et sa base légale. Une adresse tronquée reste
   une donnée personnelle : la pseudonymisation réduit le risque, elle ne
   supprime pas l'obligation.
-- **JOU-013** Une limitation de débit des requêtes
-  PEUT lire l'adresse complète pour décider, en mémoire éphémère, sans
-  l'écrire dans un journal.
-
+- **JOU-013** Une limitation de débit des requêtes PEUT lire l'adresse
+  complète pour décider, en mémoire éphémère, sans l'écrire dans un journal.
 - **JOU-014** Un projet qui garde une adresse IP dans ses journaux de
   sécurité DEVRAIT reprendre l'exemple
   [`examples/journalisation/ip.mjs`](../../examples/journalisation/ip.mjs) et

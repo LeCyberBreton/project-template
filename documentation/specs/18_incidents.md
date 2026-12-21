@@ -52,7 +52,9 @@ accès sans droit.
 - **INC-030** Un compte rendu **sans recherche de coupable** est écrit dans
   les 7 jours : chronologie en UTC, cause, ce qui a bien marché, correctifs.
   Il est versionné s'il ne contient aucune donnée réelle
-  ([TAC-004](14_taches_longues.md#exigences)).
+  ([TAC-004](14_taches_longues.md#exigences)) et, à la différence d'une note
+  de suivi ([TAC-005](14_taches_longues.md#exigences)), il n'est pas supprimé
+  à la fin du travail.
 - **INC-031** Chaque cause corrigée DEVRAIT donner lieu à une règle ou à un
   contrôle qui l'empêche de revenir ([PR-021](7_pull_requests.md#avant-la-fusion)).
 - **INC-032** Une fois par an, le mainteneur DEVRAIT s'exercer à une fuite
@@ -83,8 +85,8 @@ Le signalement se fait par le formulaire privé de GitHub
 - **INC-050** Un projet qui met sur le marché européen un produit avec
   éléments numériques, dans le cadre d'une activité commerciale, DOIT
   vérifier s'il relève du règlement européen sur la cyber-résilience (CRA) :
-  il impose, depuis le 11 septembre 2026, de signaler à l'ENISA et au CSIRT
-  national les vulnérabilités activement exploitées et les incidents
+  il impose, depuis le 11 septembre 2026, de signaler à l'agence européenne de cybersécurité (ENISA) et au centre
+  national de réponse aux incidents (CSIRT) les vulnérabilités activement exploitées et les incidents
   graves, avec une alerte précoce sous 24 heures. Cette vérification est
   écrite dans la spec du projet ([NEW-032](12_nouveau_projet.md#4-avant-les-premières-données-personnelles)).
 
