@@ -49,8 +49,9 @@ Chaque étape renvoie vers la règle qu'elle applique.
   [profils](../profils/0_index.md) correspondants. Supprimer les profils
   inutiles.
 - **NEW-022** Ajouter dans `.github/dependabot.yml` le gestionnaire de
-  paquets du projet, et retirer ceux qui ne servent pas
-  ([CHA-010](9_dependances.md#mises-à-jour)). L'entrée `npm` reste
+  paquets du projet, avec son `cooldown`
+  ([CHA-012](9_dependances.md#mises-à-jour)), et retirer ceux qui ne servent
+  pas ([CHA-010](9_dependances.md#mises-à-jour)). L'entrée `npm` reste
   nécessaire pour les contrôles de `test/privacy`, et les entrées `gomod`
   et `docker` du dossier `.github/tools` pour les contrôles de workflows
   ([CTL-008](11_controles.md#exigences)).

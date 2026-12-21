@@ -1,16 +1,22 @@
 # Weekly updates of dependencies and pinned actions (CHA-010).
+# Each ecosystem waits 7 days after a release before a version update (CHA-012);
+# security updates are never delayed.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: ci
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: build
   # Versions of the tools that lint the workflows (CTL-008).
@@ -18,11 +24,15 @@ updates:
     directory: /.github/tools
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: ci
   - package-ecosystem: docker
     directory: /.github/tools
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: ci

@@ -29,6 +29,14 @@ l'ensemble.
 - **CHA-010** Dependabot DOIT être configuré pour les actions GitHub et
   pour chaque gestionnaire de paquets utilisé (fichier
   `.github/dependabot.yml`) ([GH-021](3_reglages_github.md#dépôt--advanced-security)).
+- **CHA-012** Chaque entrée de `.github/dependabot.yml` DEVRAIT déclarer un
+  `cooldown` d'au moins 7 jours (`default-days: 7`). Un *cooldown* est un
+  délai d'attente après la publication d'une version, avant que Dependabot
+  propose la mise à jour. Une version piégée est le plus souvent détectée
+  et retirée du registre en quelques jours : attendre évite de l'adopter.
+  Depuis juillet 2026, GitHub applique 3 jours par défaut ; l'écrire
+  explicitement rend le délai visible et plus long. Les mises à jour de
+  sécurité ne sont jamais retardées.
 - **CHA-011** La CI DOIT bloquer une PR qui ajoute une dépendance
   vulnérable connue (*dependency review*).
 
