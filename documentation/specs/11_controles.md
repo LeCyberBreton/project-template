@@ -142,6 +142,7 @@ go -C .github/tools build -o <dossier>/actionlint github.com/rhysd/actionlint/cm
 
 Ces contrôles ne détectent pas tout : un vrai prénom, un vrai magasin ou
 une adresse postale ne sont pas reconnaissables par un motif. La langue des
-messages de commit (COM-020) n'est pas vérifiée non plus. La relecture
+messages de commit (COM-020) n'est pas vérifiée non plus. Ce qu'on écrit dans la consigne d'un agent, ou ce que son éditeur
+conserve, échappe aussi aux contrôles ([IA-040 à IA-043](10_agents_ia.md#données-confiées-à-lagent)). La relecture
 de chaque PR reste nécessaire, ainsi que le *secret scanning* de GitHub
 ([GH-022](3_reglages_github.md#dépôt--advanced-security)).
