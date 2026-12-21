@@ -7,7 +7,8 @@ est limitée, un fichier versionné ne l'est pas.
 ## Exigences
 
 - **TAC-001** Un travail qui dépasse une session DEVRAIT avoir une note de
-  suivi dans `documentation/plans/`, nommée `sujet-court.md`.
+  suivi dans `documentation/plans/`, nommée `sujet-court.md`. Ce dossier
+  n'existe pas dans le modèle : il est créé avec la première note.
 - **TAC-002** La note contient : l'objectif, les étapes faites, les étapes
   restantes, les décisions prises et les problèmes rencontrés.
 - **TAC-003** L'agent relit la note au début de chaque session et la met à
