@@ -55,6 +55,20 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
 - **CONF-024** Les sourcemaps NE DOIVENT PAS être publiées en production,
   car elles exposent les chemins locaux.
 
+## Contenu invisible
+
+- **CONF-025** Aucun caractère Unicode invisible ou qui change le sens de
+  lecture NE DOIT figurer dans un fichier, un message de commit ou le texte
+  d'une PR : espace de largeur nulle (U+200B), marques et contrôles de
+  direction (U+200E, U+200F, U+202A à U+202E, U+2066 à U+2069), joint de mot
+  et opérateurs invisibles (U+2060 à U+2064), marque d'ordre des octets
+  (U+FEFF), caractères « étiquette » (U+E0000 à U+E007F) et sélecteurs de
+  variation supplémentaires (U+E0100 à U+E01EF). Ils servent à cacher du code
+  (attaque *Trojan Source*) ou des instructions qu'un agent d'IA lirait sans
+  que le relecteur les voie ([IA-030](10_agents_ia.md#contenu-externe)). Les
+  espaces insécables et fines insécables de la typographie française, ainsi
+  que les liaisons des émojis (U+200C, U+200D), restent permis.
+
 ## Périmètre
 
 - **CONF-030** Aucune mention des autres dépôts, projets ou organisations

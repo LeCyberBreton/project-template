@@ -41,6 +41,7 @@ projet lui-même peut être écrit dans n'importe quel langage.
 | CONF-021 | Adresse IPv4 ou IPv6 hors plages de documentation (`127.0.0.1` et `0.0.0.0` permises ; les formes IPv6 commençant par `::` ne sont pas analysées) |
 | CONF-022 | `.DS_Store`, `Thumbs.db`, fichiers `*.local.*` |
 | CONF-023 | Métadonnées EXIF dans les images JPEG et PNG |
+| CONF-025 | Caractère Unicode invisible ou de direction (espace de largeur nulle, contrôles bidirectionnels, caractères « étiquette ») |
 | CONF-031 | Fichier dont le nom contient un nom d'outil d'IA |
 | CONF-032 | Adresse `*.workers.dev` sans le pseudonyme |
 | CONF-041 | Courriel hors domaines réservés et adresse masquée |
