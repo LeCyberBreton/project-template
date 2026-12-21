@@ -38,7 +38,7 @@ projet lui-même peut être écrit dans n'importe quel langage.
 | CONF-011 | Fichier `.env` réel (et `.dev.vars` du profil Cloudflare) |
 | CONF-012 | Identifiant hexadécimal de 32 caractères, `account_id` dans Wrangler |
 | CONF-020 | Chemin absolu `/home/…`, `/Users/…`, `C:\Users\…` |
-| CONF-021 | Adresse IPv4 hors plages de documentation |
+| CONF-021 | Adresse IPv4 hors plages de documentation, `127.0.0.1` et `0.0.0.0` (l'IPv6 n'est pas scannée) |
 | CONF-022 | `.DS_Store`, `Thumbs.db`, fichiers `*.local.*` |
 | CONF-023 | Métadonnées EXIF dans les images JPEG et PNG |
 | CONF-031 | Fichier dont le nom contient un nom d'outil d'IA |

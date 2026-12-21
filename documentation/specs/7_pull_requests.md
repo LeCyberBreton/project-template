@@ -30,14 +30,14 @@ n'entre dans la branche principale.
 - **PR-020** Tous les contrôles automatiques DOIVENT être au vert.
 - **PR-021** Une modification de règle DOIT mettre à jour, dans la même PR,
   la spec et le contrôle associé ([DOC-003](1_introduction.md#exigences)).
+- **PR-022** La fusion se fait uniquement en **Squash and merge**
+  ([GH-012](3_reglages_github.md#dépôt--general)).
 - **PR-023** Le relecteur DEVRAIT vérifier, en plus des contrôles
   automatiques : les modifications de tests (aucun test affaibli,
   [IA-024](10_agents_ia.md#production-de-contenu)), la justification de
   chaque nouvelle dépendance ([CHA-001 et CHA-006](9_dependances.md#bibliothèques)),
   la cohérence avec la spec de la fonctionnalité et la taille de la PR
   (PR-012). Le modèle de PR reprend ces points.
-- **PR-022** La fusion se fait uniquement en **Squash and merge**
-  ([GH-012](3_reglages_github.md#dépôt--general)).
 
 ## Après la fusion
 

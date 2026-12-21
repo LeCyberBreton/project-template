@@ -40,7 +40,9 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
 
 - **CONF-020** Aucun chemin absolu du poste (`/home/…`, `/Users/…`,
   `C:\Users\…`), nom de machine, adresse MAC ni identifiant d'appareil.
-- **CONF-021** Aucune adresse IP réelle, publique ou privée.
+- **CONF-021** Aucune adresse IP réelle, publique ou privée. Seules
+  `127.0.0.1` et `0.0.0.0` (boucle locale et adresse non spécifiée) sont
+  permises. Le contrôle ne scanne que l'IPv4 : l'IPv6 reste à relire.
 - **CONF-022** Les fichiers système et de réglages locaux (`.DS_Store`,
   `Thumbs.db`, réglages d'éditeur ou d'outil `*.local.*`) NE DOIVENT PAS
   être versionnés.

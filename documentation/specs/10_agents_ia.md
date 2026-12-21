@@ -32,9 +32,11 @@ l'ensemble des fichiers, règles et contrôles qui guident un agent.
 - **IA-022** Les contrôles automatisés s'appliquent au travail des agents
   sans exception : c'est la garantie principale, pas la confiance.
 - **IA-023** Une tâche n'est terminée que lorsque `npm run check` passe
-  ([CTL-007](11_controles.md#exigences)), complété par les tests du projet
-  listés dans [AGENTS.md](../../AGENTS.md). Un agent NE DOIT PAS annoncer
-  une tâche terminée sans avoir lancé ces commandes.
+  ([CTL-007](11_controles.md#exigences)). Les commandes de build et de test
+  du projet, une fois ajoutées à [AGENTS.md](../../AGENTS.md)
+  ([NEW-024](12_nouveau_projet.md#3-dans-le-dépôt)), doivent aussi passer.
+  Un agent NE DOIT PAS annoncer une tâche terminée sans avoir lancé ces
+  commandes.
 
 - **IA-024** Un agent NE DOIT PAS affaiblir un test pour le faire passer
   (assertion supprimée, test ignoré, valeur attendue recopiée du résultat).
