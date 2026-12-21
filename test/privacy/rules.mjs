@@ -64,6 +64,13 @@ function isAllowedIPv6(address) {
   return parseInt(groups[0], 16) === 0x2001 && parseInt(groups[1] ?? '0', 16) === 0xdb8;
 }
 
+// Invisible or direction-changing characters (CONF-025): zero-width space,
+// left-to-right and right-to-left marks, bidirectional controls, word joiner
+// and invisible operators, byte order mark, Unicode "tag" characters and
+// variation selectors supplement. The joiner and non-joiner (U+200D, U+200C)
+// and the no-break spaces of French typography stay allowed.
+const HIDDEN_RE = /[\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF\u{E0000}-\u{E007F}\u{E0100}-\u{E01EF}]/gu;
+
 function* matchAll(re, text) {
   for (const m of text.matchAll(re)) yield m;
 }
@@ -137,6 +144,15 @@ export const CONTENT_RULES = [
       }
       return out;
     },
+  },
+  {
+    id: 'CONF-025/hidden-character',
+    description: 'invisible or direction-changing Unicode character',
+    fix: 'Delete the character (it hides code or instructions from the reader); retype the line if needed.',
+    find: (text) =>
+      (text.match(HIDDEN_RE) ?? []).map(
+        (c) => 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'),
+      ),
   },
   {
     id: 'CONF-032/workers-dev',
