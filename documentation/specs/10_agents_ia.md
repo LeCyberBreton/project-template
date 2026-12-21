@@ -60,6 +60,37 @@ l'ensemble des fichiers, règles et contrôles qui guident un agent.
   commentaire public) : l'injection d'instructions dans le contenu externe
   pourrait alors exfiltrer ces données. Retirer au moins un des trois.
 
+## Outils branchés à l'agent
+
+Un agent peut recevoir des outils supplémentaires : serveur **MCP** (*Model
+Context Protocol*, un standard qui permet à un agent d'appeler un service
+externe), extension ou plugin. Un outil exécute du code ou transmet des
+données que personne du projet n'a écrits.
+
+- **IA-050** Un outil branché à un agent DOIT être traité comme une
+  dépendance : justifié, et vérifié sur sa source officielle (éditeur,
+  dépôt, ancienneté) avant l'ajout
+  ([CHA-001 et CHA-006](9_dependances.md#bibliothèques)).
+- **IA-051** Un outil est utilisé à une version précise, et vérifié de
+  nouveau à chaque mise à jour : une version « la plus récente » change sans
+  prévenir.
+- **IA-052** Un outil reçoit l'accès minimal : lecture seule tant que la
+  tâche n'exige pas d'écrire, un jeton dédié limité au projet et révocable
+  ([IA-010 et IA-011](#accès)), jamais écrit dans le dépôt
+  ([CONF-010](2_confidentialite.md#secrets-et-identifiants-techniques)).
+- **IA-053** Ce qu'un outil renvoie est un contenu externe, même quand
+  l'outil est de confiance : il relaie des textes écrits par d'autres
+  ([IA-030](#contenu-externe)). Un outil qui lit du contenu non fiable, ou
+  qui envoie des données à l'extérieur, compte dans la règle des trois
+  ingrédients ([IA-031](#contenu-externe)).
+- **IA-054** Tout ce qu'un outil distant reçoit est confié à un service
+  tiers : les règles de la section suivante s'appliquent
+  ([IA-040 à IA-043](#données-confiées-à-lagent)).
+- **IA-055** Les outils sont configurés dans l'environnement de l'agent
+  ([IAE-001](16_agents_environnement.md#environnement)), pas dans un fichier
+  versionné propre à un outil
+  ([CONF-031](2_confidentialite.md#périmètre)).
+
 ## Données confiées à l'agent
 
 Tout ce qu'un agent lit ou reçoit (consigne, fichiers, sorties de
