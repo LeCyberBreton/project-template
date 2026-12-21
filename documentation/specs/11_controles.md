@@ -108,6 +108,11 @@ pas lui-même les mots qu'il interdit.
 | `docs / check` | PR et `main` | Tests des règles de documentation et de réglages, analyse de la documentation |
 | `workflows / lint` | PR et `main` | Syntaxe (`actionlint`) et sécurité (`zizmor`) des workflows ([CHA-023](9_dependances.md#actions-github)) |
 | `dependency review` | PR | Dépendances vulnérables ajoutées ([CHA-011](9_dependances.md#mises-à-jour)) |
+| `scorecard analysis` (facultatif) | Chaque semaine, `main`, changement de règle de branche | Note OpenSSF Scorecard des pratiques de sécurité ([CHA-030](9_dependances.md#évaluation)) |
+
+Les contrôles marqués facultatifs ne sont pas dans la liste de
+[GH-044](3_reglages_github.md#ajouter-les-contrôles-obligatoires-gh-044) :
+ils ne bloquent pas la fusion.
 
 Le contrôle de la description se relance dès qu'elle est modifiée : il
 suffit de corriger le texte pour débloquer la PR.
