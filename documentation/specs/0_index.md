@@ -25,6 +25,7 @@ ajoutée ici (voir [les règles de rédaction](1_introduction.md)).
 | [16_agents_environnement.md](16_agents_environnement.md) | Faire travailler un agent d'IA : environnement, consigne, routine | `IAE` |
 | [17_journalisation.md](17_journalisation.md) | Journaux techniques et de sécurité, durée de conservation, alertes | `JOU` |
 | [18_incidents.md](18_incidents.md) | Réagir à un incident, notifier une violation, traiter une vulnérabilité signalée | `INC` |
+| [19_droits_et_information.md](19_droits_et_information.md) | Information des personnes, sous-traitants, demandes de droits, cookies | `DRO` |
 
 ## Profils techniques
 

@@ -56,6 +56,12 @@ identifiant d'appareil, etc.
   La procédure complète est dans
   [les incidents](18_incidents.md#violation-de-données-personnelles).
 
+## Pour aller plus loin
+
+Informer les personnes, encadrer les sous-traitants, répondre aux demandes,
+protéger les mineurs et gérer le consentement :
+[droits des personnes et information](19_droits_et_information.md).
+
 ## Références
 
 - [CNIL : guide RGPD du développeur](https://www.cnil.fr/fr/guide-rgpd-du-developpeur)
