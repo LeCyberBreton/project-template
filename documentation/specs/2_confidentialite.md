@@ -89,7 +89,9 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
 - **CONF-050** L'application DOIT collecter le minimum de données
   nécessaire et documenter leur durée de conservation.
 - **CONF-051** Les journaux NE DOIVENT contenir ni donnée personnelle, ni
-  adresse IP en clair, ni secret.
+  adresse IP en clair, ni secret. Seule exception : les journaux de sécurité,
+  aux conditions de [JOU-012](17_journalisation.md#journaux-de-sécurité)
+  (adresse pseudonymisée, durée limitée, inscription au registre).
 - **CONF-052** Les erreurs montrées aux utilisateurs NE DOIVENT PAS
   exposer de trace technique (stack trace).
 - **CONF-053** Aucun traceur ni télémétrie tierce par défaut.
