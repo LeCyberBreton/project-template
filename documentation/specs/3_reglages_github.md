@@ -119,6 +119,12 @@ liste et à [11_controles.md](11_controles.md#ci).
 
 À faire après la création du dépôt, puis à chaque changement de réglage.
 
+- **GH-074** Lancer `npm run github:check` : le script compare, en lecture
+  seule, les réglages du dépôt à ce fichier et indique comment corriger
+  chaque écart. Il utilise la commande `gh`, connectée avec un compte
+  administrateur du dépôt. Les réglages du compte (GH-001 à GH-004),
+  GH-023, GH-051 et GH-052 restent à vérifier à la main.
+
 - **GH-070** *Settings > Rules > Rulesets* : le ruleset `Main` affiche
   **Active** ([GH-040](#dépôt--rules--rulesets)).
 - **GH-071** *Settings > Advanced Security* : pour chaque option de GH-020
