@@ -22,6 +22,10 @@ Chaque étape renvoie vers la règle qu'elle applique.
 - **NEW-006** S'attendre à ce que les workflows et Dependabot démarrent
   dès le premier envoi : des PR de mise à jour peuvent arriver tout de
   suite. Ce n'est pas une erreur.
+- **NEW-007** Activer la règle de la branche principale (NEW-002) *avant*
+  de donner à un agent d'IA l'accès au nouveau dépôt
+  ([IAE-002](16_agents_environnement.md#environnement)) : sans elle, rien
+  ne bloque la fusion de commits non vérifiés.
 - **NEW-003** Faire la [vérification des réglages](3_reglages_github.md#vérification-des-réglages)
   (GH-070 à GH-074) ; `npm run github:check` en fait l'essentiel une fois
   le dépôt cloné.

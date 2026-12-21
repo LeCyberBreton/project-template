@@ -54,3 +54,6 @@ l'ensemble des fichiers, règles et contrôles qui guident un agent.
   possibilité d'envoyer des données à l'extérieur (requête réseau, push,
   commentaire public) : l'injection d'instructions dans le contenu externe
   pourrait alors exfiltrer ces données. Retirer au moins un des trois.
+
+La mise en œuvre (environnement, consigne, routine du mainteneur) est dans
+[faire travailler un agent](16_agents_environnement.md).

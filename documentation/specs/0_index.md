@@ -22,6 +22,7 @@ ajoutée ici (voir [les règles de rédaction](1_introduction.md)).
 | [13_specifier_une_fonctionnalite.md](13_specifier_une_fonctionnalite.md) | Écrire la spec d'une fonctionnalité avant de la coder | `FON` |
 | [14_taches_longues.md](14_taches_longues.md) | Notes de suivi des travaux sur plusieurs sessions | `TAC` |
 | [15_depannage.md](15_depannage.md) | Erreurs fréquentes : symptôme, cause, correction | `DPN` |
+| [16_agents_environnement.md](16_agents_environnement.md) | Faire travailler un agent d'IA : environnement, consigne, routine | `IAE` |
 
 ## Profils techniques
 
