@@ -42,7 +42,9 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
   `C:\Users\…`), nom de machine, adresse MAC ni identifiant d'appareil.
 - **CONF-021** Aucune adresse IP réelle, publique ou privée. Seules
   `127.0.0.1` et `0.0.0.0` (boucle locale et adresse non spécifiée) sont
-  permises. Le contrôle ne scanne que l'IPv4 : l'IPv6 reste à relire.
+  permises. Le contrôle scanne l'IPv4 et l'IPv6 écrite avec ses premiers
+  groupes (par exemple `2001:db8::1`) ; les formes qui commencent par
+  `::`, dont `::1`, ne sont pas analysées.
 - **CONF-022** Les fichiers système et de réglages locaux (`.DS_Store`,
   `Thumbs.db`, réglages d'éditeur ou d'outil `*.local.*`) NE DOIVENT PAS
   être versionnés.

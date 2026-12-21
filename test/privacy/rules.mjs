@@ -48,6 +48,22 @@ function isAllowedIPv4(ip) {
   return ip === '127.0.0.1' || ip === '0.0.0.0';
 }
 
+// IPv6 written with its first groups ("2001:db8::1", full form).
+// Forms that start with "::" (such as "::1") are not scanned: they are too
+// easily confused with scope operators ("Foo::bar") in source code.
+const IPV6_RE =
+  /(?<![\w:.])(?:(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4}|(?:[0-9a-f]{1,4}:){1,7}:(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,6})?)(?![\w:.])/gi;
+
+// Documentation range 2001:db8::/32 (RFC 3849).
+function isAllowedIPv6(address) {
+  const [head, tail] = address.split('::');
+  const first = head.split(':');
+  const groups = tail === undefined ? first : [...first, ...Array(8).fill('0'), ...(tail ? tail.split(':') : [])];
+  if (tail === undefined && first.length !== 8) return true; // not an address
+  if (tail !== undefined && first.length + (tail ? tail.split(':').length : 0) > 7) return true; // not an address
+  return parseInt(groups[0], 16) === 0x2001 && parseInt(groups[1] ?? '0', 16) === 0xdb8;
+}
+
 function* matchAll(re, text) {
   for (const m of text.matchAll(re)) yield m;
 }
@@ -108,13 +124,16 @@ export const CONTENT_RULES = [
   },
   {
     id: 'CONF-021/ip-address',
-    description: 'IPv4 address outside documentation ranges',
-    fix: 'Use an address from the documentation ranges: 192.0.2.x, 198.51.100.x or 203.0.113.x.',
+    description: 'IPv4 or IPv6 address outside documentation ranges',
+    fix: 'Use an address from the documentation ranges: 192.0.2.x, 198.51.100.x, 203.0.113.x or 2001:db8::/32.',
     find: (text) => {
       const out = [];
       for (const m of matchAll(/(?<![\d.])(\d{1,3}(?:\.\d{1,3}){3})(?![\d.])/g, text)) {
         const ip = m[1];
         if (ip.split('.').every((o) => Number(o) <= 255) && !isAllowedIPv4(ip)) out.push(ip);
+      }
+      for (const m of matchAll(IPV6_RE, text)) {
+        if (!isAllowedIPv6(m[0])) out.push(m[0]);
       }
       return out;
     },
