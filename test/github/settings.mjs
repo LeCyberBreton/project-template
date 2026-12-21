@@ -7,7 +7,7 @@ const GITHUB_ACTIONS_APP = 15368;
 
 // Settings the API cannot read with a repository token: check them by hand.
 export const MANUAL = [
-  'GH-001 to GH-004: account settings (emails, signing key, app access)',
+  'GH-001 to GH-007: account settings (emails, signing key, app access, two-factor, tokens)',
   'GH-023: code scanning, once the project has application code',
   'GH-051 and GH-052: deployment secrets and the scope of their token',
 ];
