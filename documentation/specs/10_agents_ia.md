@@ -41,6 +41,7 @@ l'ensemble des fichiers, règles et contrôles qui guident un agent.
 - **IA-024** Un agent NE DOIT PAS affaiblir un test pour le faire passer
   (assertion supprimée, test ignoré, valeur attendue recopiée du résultat).
   Toute modification d'un test existant est signalée dans la PR.
+  Les règles de test sont dans [la spec des tests](20_tests.md).
 - **IA-025** Une nouvelle dépendance proposée par un agent DOIT être
   vérifiée comme les autres ([CHA-006](9_dependances.md#bibliothèques)).
 - **IA-026** Pour une fonctionnalité non triviale, l'agent suit

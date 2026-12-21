@@ -72,6 +72,9 @@ Chaque étape renvoie vers la règle qu'elle applique.
   `check` de `package.json` (sinon `npm run check` échoue), l'étape « Test the
   examples » de `.github/workflows/docs.yml` et la ligne correspondante de
   [11_controles.md](11_controles.md#outils).
+- **NEW-028** Ajouter la CI des tests du projet et la rendre obligatoire
+  dans le ruleset ([TST-050](20_tests.md#ci)), puis fixer le seuil de
+  couverture ([TST-040](20_tests.md#couverture)).
 
 ## 4. Avant les premières données personnelles
 
