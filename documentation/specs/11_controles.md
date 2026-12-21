@@ -33,7 +33,7 @@ projet lui-même peut être écrit dans n'importe quel langage.
 | --- | --- |
 | [CONF-001](2_confidentialite.md#identité-et-historique-git), CONF-005 | Auteur ou committer autre que le mainteneur, GitHub ou le robot Dependabot |
 | CONF-002 | Nom d'outil ou d'éditeur d'IA, trailer de co-auteur, mention « generated » |
-| CONF-003 | Date de commit hors UTC (avertissement seulement) |
+| CONF-003 | Date de commit hors UTC (avertissement seulement) ; les commits de fusion créés par GitHub ne sont pas contrôlés par `check-commits.mjs` |
 | CONF-010 | Bloc de clé privée, jeton au format connu, fichier de clé |
 | CONF-011 | Fichier `.env` réel (et `.dev.vars` du profil Cloudflare) |
 | CONF-012 | Identifiant hexadécimal de 32 caractères, `account_id` dans Wrangler |

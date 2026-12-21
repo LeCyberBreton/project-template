@@ -14,7 +14,9 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
   (`Co-Authored-By`), aucune mention « generated with » et aucun nom
   d'outil, d'éditeur ou d'assistant d'IA.
 - **CONF-003** Les dates des commits créés en ligne de commande DEVRAIENT
-  être en UTC, pour ne pas révéler le fuseau horaire.
+  être en UTC, pour ne pas révéler le fuseau horaire. Limite acceptée :
+  les commits de fusion créés par GitHub (*Squash and merge*) peuvent
+  porter le fuseau de l'utilisateur, et ce fuseau n'est pas contrôlé.
 - **CONF-004** Les noms de branches, de tags, les messages de commit, les
   titres et descriptions de pull requests NE DOIVENT contenir aucune
   donnée personnelle ni journal brut copié-collé.
