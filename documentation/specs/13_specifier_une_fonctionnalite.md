@@ -28,6 +28,22 @@ d'abord fait apparaître les ambiguïtés avant qu'elles ne deviennent du code
   avec le code : une évolution met à jour la spec dans la même PR
   ([PR-021](7_pull_requests.md#avant-la-fusion)). En cas d'écart, le code
   testé fait foi.
+- **FON-009** La section « Données personnelles » DOIT lister chaque donnée
+  personnelle que la fonctionnalité collecte, affiche ou transmet, avec sa
+  finalité et sa durée de conservation, ou écrire « aucune ». Les lignes
+  sont reportées dans le registre
+  ([RGPD-010](5_donnees_personnelles.md#registre-et-durée-de-conservation)).
+  Concevoir d'abord sans donnée personnelle
+  ([RGPD-002](5_donnees_personnelles.md#minimisation)). Si la fonctionnalité
+  relève d'un traitement à risque élevé, la section le signale : une analyse
+  d'impact est alors nécessaire avant la mise en production
+  ([RGPD-042](5_donnees_personnelles.md#sécurité-et-transferts)).
+- **FON-010** La section « Cas d'abus » DOIT décrire, pour chaque entrée de
+  données et chaque ressource protégée, ce qu'une personne malveillante
+  pourrait tenter (usurper, modifier, lire sans droit, saturer), puis la
+  réponse attendue au format EARS (FON-004). Elle sert de point de départ
+  aux exigences de [sécurité applicative](4_securite.md) : un abus sans
+  réponse écrite n'est pas traité.
 
 ## Modèle
 
@@ -44,6 +60,12 @@ Le besoin ou le problème, en deux ou trois phrases.
 - QUAND <déclencheur>, LE système DOIT <réponse>.
 - SI <cas indésirable>, ALORS LE système DOIT <réponse>.
 
+## Données personnelles
+- Donnée, finalité, durée de conservation, ou « aucune ».
+
+## Cas d'abus
+- SI <action malveillante>, ALORS LE système DOIT <réponse>.
+
 ## Hors périmètre
 - Ce qui est volontairement exclu.
 
@@ -54,3 +76,6 @@ Le besoin ou le problème, en deux ou trois phrases.
 Exemple fictif de critères : « QUAND un utilisateur envoie un formulaire
 valide, LE système DOIT répondre par une confirmation. » et « SI l'adresse
 est vide, ALORS LE système DOIT refuser l'envoi avec une erreur 422. »
+Cas d'abus fictif : « SI un utilisateur demande la fiche d'une autre
+personne en changeant l'identifiant dans l'adresse, ALORS LE système DOIT
+répondre 404. »
