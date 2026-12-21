@@ -50,10 +50,11 @@ jetable, séparé du poste du mainteneur.
 ## Poste du mainteneur
 
 - **IAE-030** La clé SSH du mainteneur DOIT avoir une phrase secrète.
-- **IAE-031** Tant qu'un agent tourne sur le poste du mainteneur, cette clé
-  NE DOIT PAS être chargée dans l'agent SSH (programme qui garde les clés
-  déverrouillées en mémoire). Vérifier avec `ssh-add -l`, et décharger avec
-  `ssh-add -D`.
+- **IAE-031** Si un agent est malgré tout lancé sur le poste du mainteneur
+  (écart à IAE-001), cette clé NE DOIT PAS être chargée dans l'agent SSH
+  (programme qui garde les clés déverrouillées en mémoire), et la commande
+  `gh` NE DOIT PAS y être connectée (`gh auth logout`). Vérifier avec
+  `ssh-add -l`, et décharger avec `ssh-add -D`.
 
 ## Essai d'un nouvel environnement
 
