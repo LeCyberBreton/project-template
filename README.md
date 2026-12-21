@@ -22,7 +22,7 @@ pour faire tourner les contrôles de confidentialité.
   ([critères](documentation/specs/2_confidentialite.md)).
 - **Spécifications comme source de vérité** : chaque règle est écrite une
   seule fois dans `documentation/specs` et vérifiée automatiquement
-  dans `test/privacy`.
+  dans `test/privacy`, `test/docs` et `test/github`.
 - **Gratuité** : uniquement des services utilisables dans leur offre gratuite.
 
 ## Contribuer et signaler une faille

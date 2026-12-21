@@ -11,6 +11,9 @@ Chaque étape renvoie vers la règle qu'elle applique.
 - **NEW-002** Créer le ruleset de `main`, le mettre en **Active**, puis y
   ajouter les contrôles obligatoires après la première PR
   ([GH-040 à GH-045](3_reglages_github.md#dépôt--rules--rulesets)).
+- **NEW-003** Faire la [vérification des réglages](3_reglages_github.md#vérification-des-réglages)
+  (GH-070 à GH-074) ; `npm run github:check` en fait l'essentiel une fois
+  le dépôt cloné.
 - **NEW-004** Activer [GH-020 à GH-022](3_reglages_github.md#dépôt--advanced-security)
   *avant* la première PR. En particulier **Dependabot alerts** (GH-021) :
   il active le graphe de dépendances, sans lequel le contrôle
@@ -26,9 +29,6 @@ Chaque étape renvoie vers la règle qu'elle applique.
   de donner à un agent d'IA l'accès au nouveau dépôt
   ([IAE-002](16_agents_environnement.md#environnement)) : sans elle, rien
   ne bloque la fusion de commits non vérifiés.
-- **NEW-003** Faire la [vérification des réglages](3_reglages_github.md#vérification-des-réglages)
-  (GH-070 à GH-074) ; `npm run github:check` en fait l'essentiel une fois
-  le dépôt cloné.
 
 ## 2. Sur le poste
 
@@ -55,6 +55,8 @@ Chaque étape renvoie vers la règle qu'elle applique.
   et `docker` du dossier `.github/tools` pour les contrôles de workflows
   ([CTL-008](11_controles.md#exigences)).
 - **NEW-023** Compléter `.gitignore` pour la pile choisie.
+- **NEW-024** Ajouter les commandes de build et de test dans la section
+  « Commandes » de [AGENTS.md](../../AGENTS.md).
 - **NEW-025** Remplacer le nom du dépôt dans le lien de signalement des
   failles, dans `.github/ISSUE_TEMPLATE/config.yml` et dans
   [SECURITY.md](../../SECURITY.md).
@@ -63,8 +65,6 @@ Chaque étape renvoie vers la règle qu'elle applique.
   il publie les résultats du projet, et l'action `ossf/scorecard-action@*`
   DOIT figurer dans la liste de [GH-030](3_reglages_github.md#dépôt--actions--general).
   Supprimé, retirer aussi cette action de la liste.
-- **NEW-024** Ajouter les commandes de build et de test dans la section
-  « Commandes » de [AGENTS.md](../../AGENTS.md).
 
 ## 4. Avant les premières données personnelles
 
