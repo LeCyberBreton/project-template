@@ -51,8 +51,9 @@ Chaque étape renvoie vers la règle qu'elle applique.
   et `docker` du dossier `.github/tools` pour les contrôles de workflows
   ([CTL-008](11_controles.md#exigences)).
 - **NEW-023** Compléter `.gitignore` pour la pile choisie.
-- **NEW-025** Remplacer le nom du dépôt dans le lien de
-  `.github/ISSUE_TEMPLATE/config.yml` (signalement des failles).
+- **NEW-025** Remplacer le nom du dépôt dans le lien de signalement des
+  failles, dans `.github/ISSUE_TEMPLATE/config.yml` et dans
+  [SECURITY.md](../../SECURITY.md).
 - **NEW-026** Décider du workflow `.github/workflows/scorecard.yml`
   ([CHA-030](9_dependances.md#évaluation)) : le garder, ou le supprimer. Gardé,
   il publie les résultats du projet, et l'action `ossf/scorecard-action@*`
