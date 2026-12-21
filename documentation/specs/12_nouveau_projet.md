@@ -71,6 +71,10 @@ Chaque étape renvoie vers la règle qu'elle applique.
 - **NEW-030** Créer la spec du projet qui contient le registre des
   traitements ([RGPD-010](5_donnees_personnelles.md#registre-et-durée-de-conservation)).
 - **NEW-031** Fixer le niveau ASVS visé ([SEC-001](4_securite.md#niveau-visé)).
+- **NEW-032** Désigner qui reçoit les alertes et notifie la CNIL en cas de
+  violation ([INC-021](18_incidents.md#violation-de-données-personnelles)),
+  et vérifier si le projet relève du règlement sur la cyber-résilience
+  ([INC-050](18_incidents.md#obligations-propres-à-un-produit-commercial)).
 
 ## 5. Quand du code existe
 
